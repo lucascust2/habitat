@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Open House | Housing research prototypes</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pilot.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="#watch" aria-label="Open House, market watch">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M2 17 20 2l18 15v20H2z"/><path fill="#faf8f1" d="M12 37V20l15-5v22z"/><circle cx="23" cy="27" r="1.6" fill="currentColor"/></svg>
+      Open House
+    </a>
+    <nav aria-label="Prototypes">
+      <a href="#watch">Market watch</a>
+      <a href="#budget">Buyer budget</a>
+      <a href="#homes">Homes in use</a>
+    </nav>
+    <div class="switch" id="country" aria-label="Country" role="group">
+      <button data-country="br">Brazil</button><button data-country="us">USA</button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="intro">
+      <div><div id="eyebrow" class="label"></div><h1 id="headline"></h1><p id="subtitle"></p></div>
+      <img src="street.svg" alt="">
+    </section>
+    <div id="content"></div>
+    <div class="next">
+      <button id="ideal">Explore the full-data version <span>↗</span></button>
+      <button id="notes">Research &amp; data options <span>↗</span></button>
+    </div>
+  </main>
+  <footer class="wrap"><span>Open House &nbsp; / &nbsp; Independent proposal for Tokens4Humanity</span><span>Research preview &nbsp; · &nbsp; 28 Dec 2026</span></footer>
+  <dialog aria-labelledby="modalHeading">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <div id="modal"></div>
+  </dialog>
+  <noscript>Enable JavaScript to explore the local scenarios.</noscript>
+</body>
+</html>

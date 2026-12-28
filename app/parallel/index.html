@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Housing price gap · Habitat</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../concepts/snapshot.js"></script>
+  <script defer src="../habitat/icons.js"></script>
+  <script defer src="../habitat/model.js"></script>
+  <script defer src="pinheiros.js"></script>
+  <script defer src="brooklyn.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="31" height="31" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M2 10L18 1L34 10L27 14L18 9L9 14ZM2 14L9 18V30L2 26ZM12 16L18 12L24 16V32L18 35L12 32ZM27 18L34 14V26L27 30Z"/></svg>Habitat</div>
+    <label class="location"><i data-icon="map-pin"></i><select id="city" aria-label="Neighborhood"><option>Pinheiros, São Paulo</option><option>Park Slope, Brooklyn</option></select><i data-icon="chevron-down"></i></label>
+  <button id="guide" aria-label="About the data"><i data-icon="info"></i><span>About the data</span></button>
+</header>
+<div id="workspace">
+  <aside id="sidebar" aria-label="Habitat">
+    <section id="intro">
+      <small>Our mission</small>
+      <h1>Homes are for living, <em>not investing.</em></h1>
+      <p>We want more people to own a home. How much extra do buyers pay when they compete with investors?</p>
+      <section id="example">
+        <small id="market"></small>
+        <div id="bars"></div>
+        <p>Colors show how far example prices have risen above inflation. How much comes from speculation is still unknown.</p>
+      </section>
+      <nav aria-label="Read the investigation">
+        <a href="#article">Read the full story <i data-icon="arrow-up-right"></i></a>
+        <a href="#solutions">How to solve it <i data-icon="arrow-up-right"></i></a>
+      </nav>
+      <button id="what" aria-controls="scenario"><i data-icon="split"></i>What if?</button>
+    </section>
+    <section id="scenario" hidden aria-label="Simulation">
+      <button id="exit"><i data-icon="arrow-left"></i>Back</button>
+      <h1>What if?</h1>
+      <label for="policy">Choose a scenario</label>
+      <select id="policy" aria-label="Choose a scenario">
+        <option value="3">Prices tracked inflation</option>
+        <option value="0">Residents had priority</option>
+        <option value="1">Investors paid a 20% duty</option>
+        <option value="2">Only residents could buy</option>
+      </select>
+      <p id="assumption"></p>
+      <div id="impact">
+        <small>Simulated price change</small>
+        <strong id="effect"></strong>
+        <span id="difference"></span>
+      </div>
+      <div id="buyers"></div>
+      <details id="explain">
+        <summary>How the simulation works</summary>
+        <p id="modelNote"></p>
+      </details>
+    </section>
+  </aside>
+<main>
+    <div id="stage">
+      <div class="viewport" id="before">
+        <canvas id="left" tabindex="0" aria-label="Baseline map. Use arrows to pan, plus or minus to zoom and Enter to inspect a building."></canvas>
+        <div class="overlay" id="leftCard"></div><div class="labels" id="leftPrices"></div>
+      </div>
+      <div class="viewport" id="after" hidden>
+        <canvas id="right" tabindex="0" aria-label="Alternative map. Use arrows to pan, plus or minus to zoom and Enter to inspect a building."></canvas>
+        <div class="overlay" id="rightCard"></div><div class="labels" id="rightPrices"></div>
+      </div>
+      <div id="linked" hidden title="Synchronized cameras"><i data-icon="arrow-right-left"></i></div>
+      <div class="tools">
+        <button id="zoomIn" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+        <button id="zoomOut" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+        <button id="turn" aria-label="Rotate camera" title="Rotate 30 degrees"><i data-icon="rotate-ccw"></i></button>
+        <button id="north" aria-label="Set north up" title="Set north up"><i data-icon="navigation"></i></button>
+        <button id="tilt">2D</button>
+        <button id="home" aria-label="Recenter" title="Recenter"><i data-icon="focus"></i></button>
+      </div>
+      <section class="legend">
+        <div class="row"><label>Gap above inflation since <select id="anchor" aria-label="Starting year"></select></label><button id="method" aria-label="About example prices">Demo prices <i data-icon="info"></i></button></div>
+        <div id="key"></div>
+      </section>
+      <div id="detail" hidden></div>
+    </div>
+
+    <div id="timeline">
+      <button id="play" aria-label="Play history"></button>
+      <div id="dates" aria-label="Choose a year"></div>
+      <label class="exact"><select id="year" aria-label="Exact year"></select><i data-icon="chevron-down"></i></label>
+    </div>
+    <footer><span id="coverage">Illustrative home prices · Real city indices</span><span>© OpenStreetMap contributors · OpenFreeMap</span></footer>
+</main>
+</div>
+<dialog id="story" aria-label="Housing investigation">
+  <div class="reading"><b>Habitat / The investigation</b><form method="dialog"><button aria-label="Back to map"><i data-icon="x"></i></button></form></div>
+  <article id="article">
+    <small>Housing · Brazil and the United States</small>
+    <h1>What did the next generation have to pay?</h1>
+    <p class="lead">Imagine saving enough to buy an apartment in 1995. If your savings kept up with inflation, could you buy the same amount of housing today?</p>
+    <p>Take a 60 m² apartment in São Paulo. A buyer looking at average asking prices in September 2026 would see about R$732,000. Rewind the city index to 1995 and express the result in the same purchasing power. The equivalent apartment comes to about R$342,000.</p>
+    <p>That leaves roughly <strong>R$390,000 above inflation</strong>. This is a reconstruction from listings. We don't have two sale receipts for one apartment.</p>
+    <figure>
+      <h3>Home prices after inflation</h3>
+      <div id="trend"></div>
+      <figcaption>December 1995 = 100. Annual observations through September 2026. A reading of 200 means the home costs twice as much after inflation.</figcaption>
+    </figure>
+    <h2>Where did the difference go?</h2>
+    <p>Imagine two identical apartments. A new train station opens next to one of them. More households now want that shorter commute. If few homes can be built around the station, buyers bid up the price of the land beneath the apartment. The walls haven't changed.</p>
+    <p>Cheaper loans can also let households bid more. Renovations change what buyers get. And if more expensive units appear in listings, the average can rise without every home becoming more expensive. This is why the map's colored roofs are examples. The market index alone can't tell us which street changed most or how much investors added.</p>
+    <h2>What happens when investors buy 60 homes?</h2>
+    <p>Suppose a builder finishes 100 apartments. A hundred households want to move in, and investors make 60 offers to rent homes out. If all those offers win, only 40 households get to buy. Some of the others might rent in the same building. The building still houses people, but who owns it has changed.</p>
+    <figure>
+      <h3>Who wins the keys?</h3>
+      <div id="auction"></div>
+      <figcaption>Illustrative auction of 100 completed homes. The highest eligible bids win. All winners pay the last winning bid. Percentages show price changes from open bidding. Investors budget 110% of the reference price including taxes. Family bids range from 85% to 119.5%.</figcaption>
+    </figure>
+    <p>Prices fall in this example because the next households in line bid less. If they bid just as much, ownership could change while prices barely move. If restricting advance sales stops a project from being financed, fewer homes may be built. Renters could face fewer choices.</p>
+    <section id="solutions">
+      <small>Policy options</small>
+      <h2>How can more people buy a home?</h2>
+      <p>Start with two questions. Can residents win bids on existing homes? And can a household on a typical income afford the homes being built?</p>
+      <h3>Give residents the first chance to buy</h3>
+      <p>Reserve a share of new homes for buyers who will live there. In the Netherlands, <a href="https://sites.google.com/view/matthijskorevaar/research">research on buy-to-let restrictions</a> found that first-time buyers replaced many investors, with little evidence of price relief. Lower-income newcomers had fewer options. Track rents and who can move in alongside ownership.</p>
+      <h3>Make additional purchases more expensive</h3>
+      <p>Singapore generally charges citizens an <a href="https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer's-stamp-duty-%28absd%29">extra 20% on a second home</a>. In our simulation investors have a fixed budget, so a duty lowers their offers. Real buyers could absorb the tax or shift their purchases to nearby areas.</p>
+      <h3>Build homes that stay within reach</h3>
+      <p>Singapore also builds subsidized flats and sets <a href="https://www.mnd.gov.sg/our-work/housing-a-nation/bto-classification">minimum occupancy periods</a>. In 2025, <a href="https://www.singstat.gov.sg/files/29bce4c5-9d5d-4833-acb9-3ba8742f5adb.pdf">91.2% of resident households</a> owned their homes. That figure reflects a whole housing system. It can't tell us what a purchase tax alone would do in Brazil or the US.</p>
+      <p>To test a local policy, compare similar homes on either side of a rule change. Check that prices moved together beforehand. Then measure first-time purchases, rents, prices and new construction. If prices change equally in both areas, the case for a local price effect weakens.</p>
+      <button id="simulate"><i data-icon="split"></i>Simulate resident priority</button>
+      <p class="note">Explore the same neighborhood with and without a resident reservation. Supply stays fixed in this model.</p>
+    </section>
+    <p class="note">Chart sources · São Paulo asking prices from <a href="https://www.fipe.org.br/pt-br/indices/fipezap/">FipeZAP</a> adjusted by IPCA. New York metro division values from <a href="https://www.fhfa.gov/data/hpi/datasets">FHFA</a>, including refinancing appraisals, adjusted by CPI-U. These indices measure different markets and property types.</p>
+  </article>
+</dialog>
+<dialog id="info">
+  <div class="row"><small>Habitat / Research notes</small><form method="dialog"><button aria-label="Close"><i data-icon="x"></i></button></form></div>
+  <div id="paper"></div>
+</dialog>
+</body>
+</html>

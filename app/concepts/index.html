@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homes for Living | The price gap</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="snapshot.js"></script>
+  <script defer src="illustrations.js"></script>
+  <script defer src="explore.js"></script>
+</head>
+<body data-view="apartment">
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="#apartment">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <path fill="currentColor" d="M1 33V14L17 2l16 12v19h-6V17L17 9 7 17v16Z"/>
+        <path fill="var(--accent)" d="M10 33V19l7-6 7 6v14h-5V22h-4v11Z"/>
+      </svg>Homes for Living
+    </a>
+    <nav aria-label="Explore the concepts" id="views">
+      <a href="#apartment">The apartment</a>
+      <a href="#atlas">The atlas</a>
+      <a href="#building">100 homes</a>
+    </nav>
+    <nav aria-label="Read"><a href="#story">The story</a><a href="#solutions">Solutions</a><a href="#sources">Sources</a></nav>
+  </div>
+</header>
+<main>
+  <div class="cover">
+    <section class="wrap spread" id="apartment">
+      <div class="lead">
+        <p class="kicker">São Paulo, Brazil &nbsp; / &nbsp; September 2026</p>
+        <h1>How much of this<br>price is <em>speculation?</em></h1>
+        <p class="intro">Take a 60 m² apartment in São Paulo. What would it cost if prices had only kept up with inflation?</p>
+        <div class="compare">
+          <label for="year">Compare from December <output id="start" for="year"></output></label>
+          <input type="range" min="1980" max="2025" value="1995" id="year">
+          <div class="ticks" aria-hidden="true"><span>1980</span><span>1995</span><span>2010</span><span>2025</span></div>
+          <div class="price"><span>Average asking price</span><b id="price"></b></div>
+          <div class="track"><i id="marketBar"></i></div>
+          <div class="price"><span>Inflation only</span><b id="base"></b></div>
+          <div class="track"><i id="baseBar"></i></div>
+          <div class="gap" aria-live="polite"><span>Price gap</span><strong id="gap"></strong></div>
+          <p class="note" id="meaning"></p>
+        </div>
+        <a class="cta" href="#story">Investigate the gap <span>↓</span></a>
+      </div>
+      <div class="art">
+        <div id="tower"></div>
+        <button class="spot" aria-label="See how the 60 square meter apartment was priced" aria-haspopup="dialog">+</button>
+      </div>
+    </section>
+
+    <section class="wrap spread" id="atlas" hidden>
+      <div class="lead">
+        <p class="kicker">Brazil &amp; USA &nbsp; / &nbsp; Six markets</p>
+        <h1>Where did prices<br><em>outrun inflation?</em></h1>
+        <p class="intro">Choose a city and starting year. See how local prices changed after accounting for inflation.</p>
+        <div class="selectors">
+          <label>Market<select id="market"></select></label>
+          <label>From December<select id="since"><option>2010</option><option>2015</option><option>2019</option><option>2021</option></select></label>
+        </div>
+        <div class="change" aria-live="polite"><strong id="growth"></strong><span>after inflation<br>to September 2026</span></div>
+        <div id="local"></div>
+        <p class="note" id="scope"></p>
+        <a class="cta" href="#story">What explains the difference? <span>↓</span></a>
+      </div>
+      <div class="globe">
+        <img src="earth.svg" alt="Six markets in the Americas. Select any location using the market menu.">
+        <div id="markers"></div>
+        <small>Geography · Natural Earth</small>
+      </div>
+    </section>
+
+    <section class="wrap spread" id="building" hidden>
+      <div class="lead">
+        <p class="kicker">A bidding experiment &nbsp; / &nbsp; Invented offers</p>
+        <h1>100 homes.<br><em>Who gets the keys?</em></h1>
+        <p class="intro">An investor wins 60 apartments and rents them out. What happens if we give residents first choice?</p>
+        <fieldset><legend>Maximum homes the investor can buy</legend>
+          <div class="choices" id="limit"><button>60</button><button>20</button><button>0</button></div>
+        </fieldset>
+        <fieldset><legend>What can the 100th family offer?</legend>
+          <div class="choices" id="bid"><button>97%</button><button>85%</button><button>70%</button></div>
+          <p class="note">The lowest of 100 family bids, as a share of the original price.</p>
+        </fieldset>
+        <div class="results" aria-live="polite">
+          <div><strong id="owners"></strong>Resident owners</div>
+          <div><strong id="discount"></strong>Price change</div>
+        </div>
+        <p class="note" id="outcome"></p>
+        <a class="cta" href="#story">Explore the evidence <span>↓</span></a>
+      </div>
+      <figure class="buildingArt">
+        <div id="block"></div>
+        <figcaption><span id="live"></span><span id="rent"></span></figcaption>
+      </figure>
+    </section>
+  </div>
+  <noscript>Enable JavaScript to explore the apartment, atlas and auction. The story continues below.</noscript>
+
+  <article id="story">
+    <section class="column">
+      <p class="kicker">01 &nbsp; The investigation</p>
+      <h2>Who put the extra money on the price tag?</h2>
+      <p class="opening">Imagine two people bidding on the same apartment. One wants a place to live. The other expects to rent it out and sell it for more in five years. How much would the first person pay if the second stayed home?</p>
+      <p>The answer depends on who else is in the room. If another family will pay almost as much, the investor might change who owns the apartment while barely changing the price. If the other families can only offer much less, that single bid could make a big difference.</p>
+      <p>We want to find and reduce the part of the price that investors and speculative bidding add. The hard part is that we only see the deal that happened. We need a way to estimate the deal that would have happened without those bids.</p>
+      <h3>The first clue is a moving target</h3>
+      <p>Start with something we can measure. Take the price of a home in an earlier year and raise it at the same rate as everyday goods and services. Subtract that amount from today’s price. That gives us the <strong>gap above or below inflation</strong>.</p>
+      <figure class="chart">
+        <figcaption>Home prices after inflation</figcaption>
+        <div class="choiceRow">
+          <span>Start in December</span>
+          <div class="choices" id="anchor"><button>1980</button><button>1995</button><button>2015</button><button>2019</button></div>
+        </div>
+        <div class="legend" aria-live="polite"><span id="sao"></span><span id="ny"></span></div>
+        <div id="history"></div>
+        <p class="note">Cumulative change through September 2026. Zero means keeping pace with inflation. São Paulo uses advertised apartment prices. New York uses a wider metro division and includes refinancing appraisals. <a href="#methods">Methods</a></p>
+      </figure>
+      <p>Try 1995, then 2015. In São Paulo an apartment advertised for about R$732,000 in 2026 looks R$390,000 <em>above</em> the first benchmark and R$139,000 <em>below</em> the second. The apartment hasn’t changed. Only our choice of starting point has. <a href="#atlas">Explore six markets on the globe</a>.</p>
+      <blockquote>A positive gap can exist without speculation. A negative gap can hide it.</blockquote>
+      <p>Imagine an area where a factory closes. Prices might have fallen 30% without investors. If investor bids keep the fall to 10%, their effect is positive even as prices decline. That’s why a starting year alone can never tell us the investor premium.</p>
+      <h3>What if you took the building away?</h3>
+      <p>A home bundles walls that age with the right to use a particular piece of land. A city can build another apartment like yours. It can’t make another plot at exactly the same address.</p>
+      <figure class="chart">
+        <figcaption>What buyers declared for vacant lots</figcaption>
+        <p class="note">Belo Horizonte, Brazil · 300 to 450 m² · median in December 2025 reais</p>
+        <div id="land"></div>
+        <p class="note">Different lots sold each year. The 2025 median was 3.69 times the 2008 median. Using municipal tax values instead gives 2.87 times. <a href="#sources">Transfer records</a></p>
+      </figure>
+      <p>A new subway can change what someone will pay for the same ground. Researchers estimated that New York’s Second Avenue Subway raised nearby property prices by about <a href="https://www.nber.org/papers/w26789">8%</a>. On an $800,000 property that would be $64,000. A station at another address could have a very different effect.</p>
+      <p>There’s no universal multiplier for a location. To explain the land chart we’d need to compare similar plots, check how much could legally be built and account for new services. An owner can benefit from public investment even without buying to speculate.</p>
+
+      <h3>A full building can still exclude buyers</h3>
+      <p>In the <a href="#building">100-home experiment</a>, a landlord buys 60 units and leases every one. All 100 households have shelter. Only 40 own their homes. One landlord now controls 60 lease renewals, subject to local law, and receives the gains if those homes appreciate. The landlord also bears repair costs and the risk of losses.</p>
+      <p>Buying for rent and betting on resale gains can overlap. A long-term landlord can earn income without expecting prices to rise. A speculator depends on a future buyer paying more. A deed alone rarely tells us which motive drove a bid.</p>
+      <figure class="chart">
+        <figcaption>Same purchase limit, three possible discounts</figcaption>
+        <p class="note">Simulated price drops when investor purchases fall from 60 to 20. Resident owners rise from 40 to 80 in every case.</p>
+        <div id="effects"></div>
+        <p class="note">Each row changes what the lowest-bidding family can pay. All 100 apartments sell for the lowest winning bid. <a href="#building">Try other limits</a></p>
+      </figure>
+      <p>Take a fictional R$500,000 sale. With the same 20-home limit, the price could fall to R$490,000 in the first row or R$400,000 in the last. The difference comes from what other buyers can afford to offer. We would need those losing offers to learn which example resembles a real sale.</p>
+      <p>Does the 60% example describe São Paulo? We traced a widely repeated claim to <a href="https://teses.usp.br/teses/disponiveis/3/3153/tde-23052024-084803/publico/MoniqueGenariCorr24.pdf">a survey of 127 studio residents</a>. In 2023, 70% of this sample rented. That tells us how respondents lived. It leaves the original buyers’ intentions and the citywide investor share unknown.</p>
+      <p>In the US, <a href="https://www.federalreserve.gov/econresdata/feds/2015/files/2015084pap.pdf">Federal Reserve researchers</a> found that five percentage points more buying by large rental investors went with two percentage points more price growth in 2012 to 2014. Investors may also have chosen places already set to recover. We can’t apply those numbers to every home.</p>
+      <h3>How would we know what investors added?</h3>
+      <p>Look for a rule that reduced investor purchases in some neighborhoods and left similar ones alone. First check that prices had moved together before the rule. Then compare actual sales of similar homes afterward.</p>
+      <p>Suppose prices rose 3% where the rule applied and 8% in the comparison area. That five-point difference is a lead. Did credit change in just one area? Did buyers move across the street to escape the rule? Did fewer homes get built? If the difference disappears after those checks, we should drop the claim.</p>
+      <p><strong>For São Paulo and New York, the amount we can confidently attribute to investors remains unknown.</strong> We can still learn from places that changed the rules.</p>
+    </section>
+    <section id="solutions">
+      <div class="column">
+        <p class="kicker">02 &nbsp; Solutions</p>
+        <h2>Make the first buyer a resident. Then protect the next one.</h2>
+        <p class="opening">Singapore gives a family a path to buy a subsidized flat, asks them to live there and makes buying additional homes more expensive. Each step tackles a different part of the problem.</p>
+        <figure class="chart">
+          <figcaption>Singapore’s extra duty on a home purchase</figcaption>
+          <p class="note">General rates for Singapore citizens. Choose which property they’re buying.</p>
+          <div class="choices" id="duty"><button>First</button><button>Second</button><button>Third or later</button></div>
+          <div class="change" aria-live="polite"><strong id="tax"></strong><span id="cost"></span></div>
+          <p class="note">Illustration using a taxable value of S$500,000 for each purchase. Ordinary buyer’s duty is separate. <a href="https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer's-stamp-duty-%28absd%29">Exceptions and official rates</a></p>
+        </figure>
+        <p>The tax is only one part. Under Singapore’s <a href="https://www.mnd.gov.sg/our-work/housing-a-nation/bto-classification">new public flat classifications</a>, buyers must occupy Standard flats for at least five years, and Plus and Prime flats for ten. Owners of Plus and Prime flats cannot rent out the whole unit even afterward.</p>
+        <p>In <a href="https://www.singstat.gov.sg/files/29bce4c5-9d5d-4833-acb9-3ba8742f5adb.pdf">2025</a>, 91.2% of Singapore’s resident households owned the homes they lived in. Some 77.2% lived in public housing. Many flats are held on long leases. Those figures describe the combined system. They can’t tell us how much a tax alone would cut prices in Brazil or the US.</p>
+        <h3>Would a two-home cap work?</h3>
+        <p>We found no test of that exact rule. In the <a href="https://sites.google.com/view/matthijskorevaar/research">Netherlands</a>, restrictions on buying to rent helped first-time buyers take investors’ places, with weak evidence that prices rose slightly. Lower-income newcomers had fewer rental options. In <a href="https://dspace.mit.edu/handle/1721.1/111622">Beijing</a>, broader purchase restrictions reduced estimated resale prices by 17 to 24%, while sales volume fell 50 to 75%. Those policies affected different buyers.</p>
+        <p>A ceiling could miss homes controlled through several companies and catch families with small inherited shares. And when developers need advance sales to fund construction, removing investors without replacing that money can leave everyone with fewer homes.</p>
+        <h3>Three changes worth testing</h3>
+        <p><strong>Give residents first choice.</strong> In São Paulo, start with homes built on public land or with subsidized credit. Reserve the initial sales window for people who will live there, allow time to arrange a loan and make exceptions for illness or relocation. Compare actual sale prices, move-ins and completed units with similar projects.</p>
+        <p><strong>Keep the public investment in the home.</strong> A US community land trust can own the land while a family buys the house. A resale formula shares future gains with the next buyer through a lower price. The first owner gives up some upside. <a href="https://www.lincolninst.edu/publications/working-papers/tracking-growth-evaluating-performance-shared-equity-homeownership/">Research across 58 programs</a> shows why resale affordability deserves a place alongside the first sale price.</p>
+        <p><strong>Test a surcharge on additional purchases.</strong> In either country, compare a targeted duty on buyers who already control multiple existing homes with a resident-first sales window. Track purchases through related companies in aggregate. Watch nearby neighborhoods, rents and evictions alongside prices. If bids simply move next door or tenants lose housing, revise the rule.</p>
+        <blockquote>Homes are for living, not investing.</blockquote>
+        <p>That’s the principle. The test is whether removing investment pressure lowers what residents pay for comparable homes, keeps them available and leaves the next buyer a real chance to own one.</p>
+        <a class="cta" href="#apartment">Return to the apartment <span>↑</span></a>
+      </div>
+    </section>
+    <section class="column" id="sources">
+      <p class="kicker">03 &nbsp; Sources &amp; methods</p>
+      <h2>Check the numbers</h2>
+      <p id="methods"><strong>Prices.</strong> We linked <a href="https://downloads.fipe.org.br/indices/fipezap/historico-fipezap-01.xlsx">historical</a> and <a href="https://downloads.fipe.org.br/indices/fipezap/fipezap-serieshistoricas.xlsx">modern FipeZAP</a> asking indices for São Paulo in December 2008. Newspaper and online samples differ. Brazil’s high inflation makes early dates especially sensitive. US data come from <a href="https://www.fhfa.gov/data/hpi/datasets">FHFA’s all-transactions index</a> for metro divisions, including repeat valuations. Compare changes within each area. Neither measure tracks the pictured unit.</p>
+      <p><strong>Inflation.</strong> Divide prices by <a href="https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all">IPCA</a> or <a href="https://www.bls.gov/cpi/">CPI-U</a>. The charts sample December and finish in September 2026. To estimate the inflation-only price, divide the current asking amount by the growth factor of the inflation-adjusted local index.</p>
+      <p><strong>Land and bids.</strong> The land chart uses selected <a href="https://dados.pbh.gov.br/dataset/itbi-relatorios">Belo Horizonte ITBI reports</a> from the municipal finance department (CC BY). The bidding exercise uses invented offers for completed apartments and assumes every winning bidder can pay. It leaves construction and rental responses out.</p>
+      <p><strong>Further reading.</strong> <a href="../../research/database.md">Database notes</a> · <a href="../../docs/ownership.md">Policy review</a> · <a href="../../research/ownership.py">Simulation code</a> · <a href="map-license.txt">Map credits</a>. Local research snapshot prepared 28 December 2026. External sources require internet access.</p>
+    </section>
+  </article>
+</main>
+<dialog aria-labelledby="about">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <p class="kicker">Inside the illustration</p>
+  <h2 id="about">One apartment, two prices</h2>
+  <p>We multiplied São Paulo’s September 2026 average advertised price per square meter by 60. The result is a citywide example. The building is an illustration.</p>
+  <p id="detail"></p>
+  <p>We don’t know what a particular owner paid or how much an investor would add to the bid.</p>
+</dialog>
+</body>
+</html>

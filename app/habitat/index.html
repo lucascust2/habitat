@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habitat · Housing research</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="../concepts/snapshot.js"></script>
+<script defer src="groups.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="model.js"></script>
+<script defer src="city.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#observatory"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#5eebc0" d="M2 10L18 1L34 10L27 14L18 9L9 14ZM2 14L9 18V30L2 26ZM12 16L18 12L24 16V32L18 35L12 32ZM27 18L34 14V26L27 30Z"/></svg>Habitat</a>
+  <nav><a href="#observatory"><i data-icon="layers"></i>Observatory</a><a href="#parallel"><i data-icon="split"></i>Parallel City</a><a href="#investigation"><i data-icon="scan-search"></i>Investigation</a></nav>
+  <div class="headRight"><small class="demo">Concept preview</small><button data-help><i data-icon="book-open"></i>Research</button></div>
+</header>
+<main>
+<section id="observatory">
+  <aside id="layers">
+    <div class="bar"><small>Market</small><button class="mobile" id="done">Done</button></div>
+    <label class="select"><i data-icon="map-pin"></i><select aria-label="Market" id="market"></select><i data-icon="chevron-down"></i></label>
+    <div id="benchmark"></div>
+    <div class="bar"><small>Map layers</small><span class="tag">Simulated</span></div>
+    <div id="layerlist"></div>
+    <div class="rule"></div>
+    <div class="bar"><small>Color scale</small><button data-help aria-label="About the map"><i data-icon="info"></i></button></div>
+    <div id="legend"></div>
+    <p class="hint">Building locations and values are simulated. Only the market index uses historical data.</p>
+  </aside>
+  <div class="viewport">
+    <div id="map">
+      <canvas id="scene" tabindex="0" aria-label="Illustrative housing map. Drag to move and click a building to inspect it. Use arrow keys to browse buildings."></canvas>
+      <div id="labels"></div><div id="rollover"></div>
+      <div class="maphead">
+        <button id="options" class="mobile"><i data-icon="layers"></i>Layers</button>
+        <div class="chip"><i data-icon="box"></i><span id="mapname"></span><span class="tag">Fictional map</span></div>
+      </div>
+      <div id="inspector"></div>
+      <div class="mapfoot">
+        <div class="tools">
+          <button id="plus" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+          <button id="minus" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+          <button id="center" aria-label="Recenter map" title="Recenter map"><i data-icon="focus"></i></button>
+          <button id="tilt">2D</button>
+        </div>
+        <span class="chip help"><i data-icon="mouse-pointer-2"></i>Drag to pan · Select a building</span>
+      </div>
+    </div>
+    <div id="time">
+      <button id="play" aria-label="Play history"><i data-icon="play"></i></button>
+      <div><small id="month"></small><strong id="now"></strong></div>
+      <div class="rail"><input id="year" aria-label="Map year" type="range" max="2026" value="2026"><div id="ticks"></div></div>
+      <label class="from">Compare from<select aria-label="Comparison year" id="base"></select></label>
+    </div>
+  </div>
+</section>
+
+<section id="parallel" hidden>
+  <div class="page">
+    <div class="heading">
+      <div><small>São Paulo &nbsp; / &nbsp; Policy simulation</small><h1>Parallel City</h1><p>Run the same auction twice. Change the rules for investors and see who can buy.</p></div>
+      <button class="secondary" id="reset"><i data-icon="rotate-ccw"></i>Reset scenario</button>
+    </div>
+    <div class="sim">
+      <aside class="card policy">
+        <div class="bar"><h3>Policy controls</h3><i data-icon="sliders-horizontal"></i></div>
+        <label class="sub">Scenario<select id="preset"><option>Resident priority</option><option>Second-home duty</option><option>Residents only</option><option>No intervention</option><option disabled>Custom rules</option></select></label>
+        <div id="params"></div>
+        <button class="link" data-help>How bids are calculated <i data-icon="arrow-up-right"></i></button>
+      </aside>
+      <div>
+        <div class="twins" id="twins"></div>
+        <div class="bar keys"><span><b class="dot mint"></b>Resident buyer</span><span><b class="dot violet"></b>Investor</span><span>One tower = one sale</span></div>
+        <div class="card" id="impact" aria-live="polite"></div>
+      </div>
+    </div>
+    <section class="card replay">
+      <div class="bar"><div><small>Historical replay · São Paulo</small><h2>What if the rule had started earlier?</h2></div><span class="tag">Scenario</span></div>
+      <p>Apply the auction’s percentage change to the covered share of sales each year. Move the start date or vary how much of the market follows the rule.</p>
+      <div class="assumptions">
+        <label>Policy starts <output id="adoptOut"></output><input type="range" min="1995" max="2026" value="2008" id="adopt"></label>
+        <label>Sales covered <output id="coverageOut"></output><input type="range" min="0" max="100" value="80" id="coverage"></label>
+      </div>
+      <div id="replayPlot"></div>
+      <div class="facts" id="replayValues" aria-live="polite"></div>
+      <input type="range" aria-label="Inspect year" min="1995" max="2026" value="2026" id="cursor">
+      <p class="hint">60 m² in September 2026 reais. Each year starts from the historical asking index. The model assumes an immediate effect and no feedback between years. It does not estimate what actually caused prices to change.</p>
+    </section>
+    <section class="card auction">
+      <div class="bar"><div><small>Behind the model</small><h2>Which offer sets the price?</h2></div><span class="tag">Synthetic bids</span></div>
+      <p>Rank all offers from highest to lowest. The first 100 win and everyone pays the 100th offer. Move across the chart to inspect a bid.</p>
+      <div id="curve"></div><div id="rankInfo"></div>
+      <input type="range" id="rank" aria-label="Bid rank" min="1" max="160" value="100">
+    </section>
+    <div class="bottom"><p>The reference comes from São Paulo’s September 2026 listings. This auction assumes 100 completed homes and cannot forecast rents or construction.</p><a href="#investigation" id="tracePolicy">Trace the policy sale <i data-icon="arrow-right"></i></a></div>
+  </div>
+</section>
+
+<section id="investigation" hidden>
+  <div class="page">
+    <div class="heading">
+      <div><small>Evidence desk &nbsp; / &nbsp; Brazil + United States</small><h1>Housing Investigation</h1><p>Follow a sale from the original purchase to the money left over at resale.</p></div>
+      <div class="switch"><button id="caseTab">Property ledger</button><button id="dataTab">Resale records</button></div>
+    </div>
+    <div id="casePane">
+      <div class="caseLayout">
+        <aside class="card dossier">
+          <div class="bar"><small>Case file</small><span class="tag">Fictional</span></div>
+          <div id="portrait"></div>
+          <div id="identity"></div>
+          <div class="rule"></div>
+          <small>Property history</small>
+          <div id="events"></div>
+        </aside>
+        <div class="card flow">
+          <div class="bar"><small>Money trail</small><button data-help aria-label="Ledger assumptions"><i data-icon="info"></i></button></div>
+          <h2>Where did the sale price go?</h2>
+          <p id="caseIntro"></p>
+          <div id="sankey"></div>
+          <div id="flowLegend"></div>
+          <div class="rule"></div>
+          <div class="assumptions">
+            <label>Improvements <output id="renOut"></output><input id="ren" type="range" min="0" max="20" value="6"></label>
+            <label>Selling expenses <output id="feesOut"></output><input id="fees" type="range" min="0" max="10" value="5"></label>
+          </div>
+          <p class="hint">Set each assumption as a percentage of the final sale. Adjusting costs changes the seller’s balance without changing the sale price.</p>
+        </div>
+      </div>
+      <div class="bottom"><p>We can estimate where the money went. The investor effect still depends on what other buyers offered.</p><button class="link" id="toData">Compare actual resales <i data-icon="arrow-right"></i></button></div>
+    </div>
+    <div id="dataPane" hidden>
+      <div class="card">
+        <div class="bar filters"><div><small>Observed transfers · 2025 resales</small><h2>What changed for the same homes?</h2></div><select id="cohort" aria-label="Resale market"></select></div>
+        <p id="cohortInfo"></p>
+        <div id="bars"></div><div id="years"></div><div id="facts"></div>
+      </div>
+      <div class="bar recordTitle"><h2>Matched sales by purchase year</h2><button class="secondary" id="download"><i data-icon="download"></i>Export CSV</button></div>
+      <div class="tableScroll"><table><thead><tr><th>First sale</th><th>Pairs</th><th>Above inflation</th><th>Median first price</th><th>Median inflation only</th><th>Median resale</th><th>Median real change</th></tr></thead><tbody id="records"></tbody></table></div>
+      <div class="bottom"><p>Different homes appear in each group. Renovations and matching errors can change comparisons. Medians are calculated separately. No ownership motives are recorded.</p><button class="link" data-help>Sources and methods <i data-icon="arrow-up-right"></i></button></div>
+    </div>
+  </div>
+</section>
+</main>
+<dialog id="comparison">
+  <div class="bar"><small>Historical data · 06 markets</small><form method="dialog"><button aria-label="Close"><i data-icon="x"></i></button></form></div>
+  <h2>Where did prices outpace inflation?</h2>
+  <p>Change through September 2026 after national inflation. Select a market to open its map.</p>
+  <label class="sub">Starting December<select id="compareYear"></select></label>
+  <div id="cities"></div>
+  <p class="hint">Brazil uses city asking prices. US metropolitan divisions include refinancing appraisals. Each row describes its own market. The differences cannot measure speculative activity.</p>
+</dialog>
+<dialog id="research">
+  <div class="bar"><small>Habitat &nbsp; / &nbsp; Research guide</small><form method="dialog"><button aria-label="Close"><i data-icon="x"></i></button></form></div>
+  <h2>What did investors add to the price?</h2>
+  <p>Start with the gap against inflation. To attribute any of it to investors we need to estimate how comparable homes would have sold without their bids. That amount is still unknown.</p>
+  <details open><summary>Observatory · Market and map</summary>
+    <p>The market chart divides home prices by national consumer prices. Every comparison starts in December and ends in the selected December, except September 2026. São Paulo’s early newspaper series joins the online index in 2008. Early values are sensitive to high inflation.</p>
+    <p>Brazil uses <a href="https://downloads.fipe.org.br/indices/fipezap/fipezap-serieshistoricas.xlsx">FipeZAP asking prices</a> and IPCA. US metropolitan divisions use <a href="https://www.fhfa.gov/data/hpi/datasets">FHFA all-transactions indices</a> including refinancing appraisals, adjusted by CPI-U.</p>
+    <p>The streets, districts, construction dates, ownership and local changes are fictional. The price layer adds invented spatial variation to market changes. No local estimate or geographic accuracy is implied.</p>
+  </details>
+  <details><summary>Parallel City · Auction rules</summary>
+    <p>The reference is R$732,362 for 60 m² in São Paulo in September 2026. We model 100 families. The top 40 bids step down by 0.5 percentage points to the reference. The next 60 decline evenly to the selected lowest bid. Up to 60 investor offers compete with them.</p>
+    <p>The investor budget equals the reference plus the premium. We divide by one plus the tax rate because buyers pay duty on top. Ties favor residents. Both auctions use the same family offers and investor budgets. Only the second uses the limit and tax. Duty is a simplified scenario inspired by <a href="https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer's-stamp-duty-%28absd%29">Singapore’s additional purchase duty</a>.</p>
+  </details>
+  <details><summary>Investigation · Ledger and matched records</summary>
+    <p>The ledger illustrates a fictional purchase and resale using a market growth factor. A US sale amount is invented. São Paulo uses a 60 m² reference when the selected building is in São Paulo. All amounts use September 2026 purchasing power. Rent, financing, taxes and carrying costs are omitted. The remaining balance cannot identify speculation.</p>
+    <p>Matched records use <a href="https://dados.pbh.gov.br/dataset/itbi-relatorios">Belo Horizonte ITBI declarations</a> (municipal finance department, CC BY) and <a href="https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page">NYC Finance sales</a>. Each group includes homes built through 2000, uniquely matched within the specified first and last years. We show groups with at least ten pairs. Individual homes may recur across different groups.</p>
+  </details>
+  <div class="reading"><a href="../concepts/index.html#story">Read the investigation ↗</a><a href="../concepts/index.html#solutions">Policy evidence and Singapore ↗</a><a href="../../research/database.md">Database and coverage ↗</a></div>
+</dialog>
+</body>
+</html>

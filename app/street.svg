@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 198" fill="none">
+  <defs>
+    <pattern id="windows" width="17" height="23" patternUnits="userSpaceOnUse" x="4" y="6">
+      <rect width="8" height="13" fill="#13483e"/><path d="M4 0v13M0 6h8" stroke="#f7edcf" stroke-width=".9"/>
+    </pattern>
+    <pattern id="walls" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="m0 5 5-5" stroke="#144a40" opacity=".45" stroke-width=".8"/>
+    </pattern>
+    <g id="tree">
+      <path fill="#73a287" d="M0 0c-24 0-24-19-15-44 4-13 11-23 15-23 7 0 20 27 20 47C20-6 13 0 0 0Z"/>
+      <path d="M0 24v-71m0 30 11-14m-11 4-9-9"/>
+    </g>
+    <g id="window">
+      <rect width="12" height="21" fill="#184d42"/><path stroke="#faf2d5" stroke-width="1.2" d="M6 0v21M0 8h12"/>
+      <path d="M-2 22h16"/>
+    </g>
+    <g id="house">
+      <path fill="#edba62" d="M0 0v-69l33-29 33 29V0z"/>
+      <path d="M-5-66 33-100l37 34M0-64h66" stroke-width="3"/>
+      <use href="#window" x="11" y="-54"/><use href="#window" x="42" y="-54"/>
+      <rect x="24" y="-23" width="17" height="23" fill="#155044"/><circle cx="33" cy="-78" r="5" fill="#fbf5dc"/>
+    </g>
+  </defs>
+  <circle cx="299" cy="83" r="73" fill="#f27751"/>
+  <path d="M68 177v-37h31v-29h18V80h14v-6h17v6h6v32h69V86h25V54h30v46h63v-3h56V82h14v51h46v44" fill="#cbd9cb"/>
+  <g stroke="#103e35" stroke-linejoin="round" stroke-width="1.7">
+    <path d="M65 64q8-5 16 3 2-9 14-10m10-15q8-5 15 2 2-8 11-10m247 0q9-4 15 4 5-9 14-7"/>
+    <path d="M173 29V13m0 5h13m-36 16h67v143h-67z" fill="#f4e3bc"/>
+    <path d="M217 34h23v143h-23z" fill="#9ebaa7"/><path fill="url(#walls)" d="M217 34h23v143h-23z"/>
+    <path d="M146 33h97v6h-97z" fill="#174d42"/>
+    <path d="M157 47h54v111h-54z" fill="url(#windows)" stroke="none"/>
+    <use href="#tree" x="134" y="153"/>
+    <path d="M247 177V86l28-17h53l28 17v91" fill="#e88c68"/>
+    <path d="M247 177V86l28-18 29 18v91" fill="#fff2d5"/>
+    <path d="M305 87h58l-32-20h-57z" fill="#155044"/>
+    <use href="#window" x="257" y="96"/><use href="#window" x="281" y="96"/>
+    <use href="#window" x="257" y="128"/><use href="#window" x="281" y="128"/>
+    <path d="M311 95h37v65h-37z" fill="url(#windows)" stroke="none"/>
+    <path d="M354 177V55h69v122" fill="#83b29e"/>
+    <path d="M364 62h50v102h-50z" fill="url(#windows)" stroke="none"/>
+    <path d="M350 53h78v7h-78zM366 53v-9h27v9" fill="#184d42"/>
+    <path d="M350 84h78v5h-78zM350 111h78v5h-78z" fill="#fff2d5"/>
+    <use href="#house" transform="translate(72 177) scale(.82)"/>
+    <path d="M126 177v-56h26v56" fill="#ec9265"/><path d="M99 98h31l24 23h-28z" fill="#164b40"/>
+    <use href="#house" transform="translate(184 177) scale(1.12)"/>
+    <use href="#tree" x="160" y="153"/>
+    <use href="#tree" transform="translate(51 160) scale(.72)"/>
+    <use href="#tree" x="352" y="154"/>
+    <use href="#tree" transform="translate(438 146) scale(1.3)"/>
+    <use href="#tree" transform="translate(466 161) scale(.67)"/>
+    <path d="M24 177h464M5 177h10m46 8h76m8 0h51m138 0h117m-227 7h100"/>
+    <g transform="translate(298 166)">
+      <circle r="10" fill="#faf8f1"/><circle cx="30" r="10" fill="#faf8f1"/>
+      <path d="M0 0 9-13l7 13H0m16 0 9-13H9l-3-5m-4 0h8m20 18-7-20h7"/>
+    </g>
+  </g>
+</svg>

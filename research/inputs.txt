@@ -1,0 +1,13 @@
+poa20 903af2bc8485e2ec9cfa3111126e8da99f81878dc798c4f3db78b6d299c3b177 https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/60256fcf-9ae6-4adf-b0b4-b6b45fb4b34b/download/itbi-2020.zip
+poa21 85abd261d95e7bef9b6acc6283e2e944b26b4e590edc57f1e05561a4bf899a78 https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/150848b4-0d01-4ffb-96e0-f5f2a276f5ef/download/itbi-2021.zip
+poa22 610dad56d01887edf95b5812ca3b8457629b82f9bbf1ff02074da3e2bb0bd369 https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/102520c0-3edc-4f85-947f-6a98b96ed160/download/itbi-2022.zip
+poa23 3f1de5f424e203368da26783d88ea75979831a869f57395dc3ba515eaa36c5b9 https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/2a4b0aee-7126-4323-936d-5f82fd04aeef/download/itbi-2023.zip
+poa24 b1c749e721af2a66f02a15a022773387d1e51fdce04a2b91fb3daabd5464a6d8 https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/4947bed6-6be6-40e6-a120-42957e745da5/download/itbi-2024.zip
+poa25 ec2dabd63ab01cd05166b29ae75730acca7d5f2de484f831e87b1d11e1e22892 https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/e46f56f3-ac8a-4513-b155-5d3038a275b2/download/itbi-2025.zip
+poa26 9112cadde44422d552beecfcf01012e3e48c20eb089bc0b1d76c096ab7161f99 https://dadosabertos.poa.br/dataset/dd8ee5be-06f4-4107-a3bf-5e15aebba6c1/resource/b4cf6e78-6cb9-41f7-8ef7-57dc67feda0c/download/itbi-2026.zip
+bk21b.xlsx 8932bb27c39747e86625e29104f2a8db2cce10cf3f362448a12b5253a7c48186 https://www.nyc.gov/assets/finance/downloads/pdf/rolling_sales/annualized-sales/2021/2021_brooklyn.xlsx
+bk22b.xlsx 8c492456dd8f9c8a6e189c91a3df95029a75e6f9a57cb9a1f672617ab4335009 https://www.nyc.gov/assets/finance/downloads/pdf/rolling_sales/annualized-sales/2022/2022_brooklyn.xlsx
+bk23b.xlsx a96b0f9a4417e549e63080e2186f91a19e751e10ef03833d92e10245c8715129 https://www.nyc.gov/assets/finance/downloads/pdf/rolling_sales/annualized-sales/2023/2023_brooklyn.xlsx
+bk24b.xlsx 89dcea93331548d7798e2b57808633e581a5cc6e20a9ccac2c14ed0e79c70ab4 https://www.nyc.gov/assets/finance/downloads/pdf/rolling_sales/annualized-sales/2024/2024_brooklyn.xlsx
+bk25b.xlsx 46d5c544da11214f784c9bcf1ef8a19ac20b246fa6fb60b77df907902f2314d5 https://www.nyc.gov/assets/finance/downloads/pdf/rolling_sales/annualized-sales/2025/2025_brooklyn.xlsx
+bk26b.xlsx dc2cd254dfa58470d41d640ccb1a6e6c4bcb92e17d9cb8a18574efbe994c8bd6 https://www.nyc.gov/assets/finance/downloads/pdf/rolling_sales/rollingsales_brooklyn.xlsx
