@@ -1,0 +1,12 @@
+const active=typeof window==='undefined'?'en':new URLSearchParams(location.search).get('lang')||navigator.language;
+export type Lang='en'|'pt'|'es';
+export const lang:Lang=/^pt\b/i.test(active)?'pt':/^es\b/i.test(active)?'es':'en';
+export const locale=({en:'en-US',pt:'pt-BR',es:'es-ES'} satisfies Record<Lang,string>)[lang];
+const format=(digits:number)=>new Intl.NumberFormat(locale,{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const numbers=format(0),decimal=format(1),rate=format(2);
+const short=new Intl.NumberFormat(locale,{notation:'compact',maximumSignificantDigits:3});
+export const compact=(n:number)=>short.format(n);
+export const whole=(n:number)=>(n>=.5?'+':n<=-.5?'−':'')+numbers.format(Math.abs(n));
+export const amount=(n:number)=>numbers.format(n);
+export const one=(n:number)=>decimal.format(n);
+export const percent=(n:number)=>rate.format(n)+'%';

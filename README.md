@@ -1,41 +1,70 @@
 # Homes for Living
 
-**How much do investor and speculative bids add to the price of a home, and how can we remove that extra cost?** This independent research project studies Brazil and the United States for a possible [Tokens4Humanity](https://github.com/Tokens4Humanity) proposal. We measure the gap against inflation first. Isolating what caused it requires separate evidence. No organizational endorsement, submission or live alerts.
+**How much do investor and speculative bids add to the price of a home, and how can that extra cost be removed?**
 
-**Resuming work?** Read the [current handoff](docs/memory.md) for decisions, open questions and the next experiment. The [session history](docs/history.md) preserves earlier findings and checks.
+An independent research project on housing in Brazil and the United States. It starts from the gap between home prices and inflation. Attributing any part of that gap to investors requires separate causal evidence, and the project has not produced such an estimate.
 
-## Explore Habitat · Parallel City
+## Habitat, the housing observatory
 
-[Explore the price gap](app/parallel/index.html) or run `open app/parallel/index.html` on macOS. Navigate Pinheiros or Park Slope, inspect a roof and replay changes since 1995. The sidebar links to the full story and policy options. **What if?** opens synchronized before and after maps. The headline uses historical market indices. Building prices and colors are illustrative. The investor contribution remains unknown. See [the field notes](docs/parallel.md).
+[Habitat](docs/globe.md) is a browser application that opens in Pinheiros, São Paulo, and reads in English, Brazilian Portuguese or Spanish. It shows:
 
-## Start with the problem
+- inflation-adjusted price histories for 25 Brazilian city series, 410 US metro series, 88 São Paulo districts and 170 NYC neighborhoods (four of them without a 2026 result);
+- estimated prices for individual buildings in São Paulo and New York, with the monthly income needed to buy;
+- a [price breakdown](docs/city-evidence.md) covering land, rent, pay, construction, financing, vacancy and investor activity;
+- **What if?**, which compares [five published policy ranges](docs/policies.md) on synchronized maps.
 
-1. [Ownership, land and investor demand](docs/ownership.md) Read the results on 1980s and 1990s prices, land, investment, actual renter incomes, Singapore, China, Canada and the policy choices.
-2. [Housing history database](research/database.md) describes the local SQLite file, its 98 public inputs and [example queries](research/questions.sql). For a quick look run `sqlite3 -readonly -header -column research/housing.sqlite < research/questions.sql` from the project root after creating the local snapshot.
-3. [What would a home cost without speculation?](docs/housing.md) introduces the economics and the [first inflation experiment](research/inflation.md).
-4. The [next experiment](docs/memory.md) asks whether comparable sale prices changed when a specific policy reduced investor purchases. The investor share of today’s price remains unknown.
+A price history must span at least ten years. Buildings under ten years old can qualify with two dated estimates since construction. Estimates carry [substantial error](docs/globe.md#building-estimates).
 
-## Supporting research
+## Run it
 
-- [Earlier evidence review](docs/research.md) covers transfer records, access to credit, empty homes and an audit of the Brazilian context brief.
-- [Source catalog](docs/data.md) describes available data and gaps in both countries.
-- [E01 · Repeat transfers](research/README.md) documents the Porto Alegre and Brooklyn pilot and how to reproduce it. Repeat transfers alone cannot establish motive.
+Requires Node.js 22.18 or later and a browser with WebGL 2.
 
-## Earlier product exploration
+```sh
+npm ci
+npm run dev
+```
 
-- [Habitat workspace](app/habitat/index.html) explored a synthetic city and a property ledger. See the [review guide](docs/habitat.md).
-- [Editorial concepts](app/concepts/index.html) explored the apartment, atlas and 100-home auction. See the [concept notes](docs/concepts.md).
+Open the local address printed by Vite. `npm run build` and `npm run preview` produce and serve a static production build. No public deployment is configured.
 
-The [original discussion draft](docs/proposal.md) and [three offline prototypes](app/index.html) are kept for reference. The earlier recommendation has been withdrawn. A household budget can illustrate the consequences of price and rate changes. It cannot estimate how much of a price was caused by speculation.
+## Repository layout
 
-## Verification
+| Path | Contents |
+|---|---|
+| [app/globe](app/globe/) | TypeScript web application, translations and aggregate data |
+| [cmd/research](cmd/research/main.go) | Go command that rebuilds the datasets |
+| [internal](internal/) | Data pipeline packages |
+| [research](research/README.md) | Source manifests, database schema and study notes |
+| [docs](docs/) | Product, methods, findings and open questions |
 
-Run `node --test app/*.test.cjs` for existing calculation tests and `python3 -m unittest discover -s research` with [the research dependencies](research/requirements.txt) for the studies. Public sources retain their own terms. No project license has been selected.
+## Documentation
 
-## Keep the research current
+- [Application and methods](docs/globe.md)
+- [Building estimates and price breakdown](docs/city-evidence.md)
+- [Policy scenarios](docs/policies.md)
+- [Research findings](docs/research.md)
+- [Source catalog, rights and attribution](docs/data.md)
+- [Open questions, decisions and next tests](docs/memory.md)
 
-[AGENTS.md](AGENTS.md) guides work in this repository. The [project-scoped Codex agent](.codex/agents/housing_researcher.toml) is named `housing_researcher`. In a trusted session with custom agents available, a request can look like this.
+To update data from any source, follow [updating a dataset](research/README.md#updating-a-dataset).
 
-> Use the housing_researcher agent to investigate whether the price of land per permitted square meter rose faster than local pay. Explain the result with an example, look for a reason it could be wrong and update the project memory.
+## Test
 
-The agent works when invoked. It has no independent schedule. Its durable memory consists of the files in this repository. See [Codex custom agents](https://developers.openai.com/codex/subagents/) for configuration details.
+```sh
+npm run typecheck
+npm test
+go test ./...
+npm run build
+npm run test:browser
+```
+
+The Go tools require Go 1.27 or later. Browser tests need an installed Chrome (or `CHROME_PATH`) and network access for street tiles.
+
+## Contributing
+
+[AGENTS.md](AGENTS.md) sets the working rules. The repository also defines a `housing_researcher` [Codex agent](.codex/agents/housing_researcher.toml).
+
+## Licensing
+
+The code is licensed under [Apache 2.0](LICENSE). Third-party data, fonts, icons and code keep their own terms; see [rights and attribution](docs/data.md#rights-and-attribution).
+
+**FipeZAP data.** Brazilian city price series come from the [FipeZAP index](https://www.fipe.org.br/pt-br/indices/fipezap/), © Fipe (Fundação Instituto de Pesquisas Econômicas), all rights reserved. They are included for non-profit research and education. The Apache 2.0 license does not cover them and grants no right to reuse them; other uses require Fipe's authorization.

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%2364ebc6' d='M2 10L18 1L34 10L27 14L18 9L9 14ZM2 14L9 18V30L2 26ZM12 16L18 12L24 16V32L18 35L12 32ZM27 18L34 14V26L27 30Z'/%3E%3C/svg%3E">
+  <title>Habitat</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.ts"></script>
+</head>
+<body>
+<header>
+  <button id="brand" aria-label="Habitat"><svg width="25" height="25" viewBox="0 0 36 36" fill="currentColor"><path d="M2 10L18 1L34 10L27 14L18 9L9 14ZM2 14L9 18V30L2 26ZM12 16L18 12L24 16V32L18 35L12 32ZM27 18L34 14V26L27 30Z"/></svg><span>Habitat</span></button>
+  <button id="mission"></button>
+  <button id="read"></button>
+  <div id="searchBox">
+    <i data-icon="search"></i>
+    <input id="search" type="search" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <kbd>/</kbd>
+    <div id="results" hidden></div>
+  </div>
+  <div class="actions">
+    <button id="language" popovertarget="languages">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      <span id="langCode"></span><i data-icon="chevron-down"></i>
+    </button>
+    <div id="languages" class="dropdown" popover aria-labelledby="language">
+      <button lang="en" value="en"><b>EN</b>English<i data-icon="check"></i></button>
+      <button lang="pt-BR" value="pt"><b>PT</b>Português (Brasil)<i data-icon="check"></i></button>
+      <button lang="es" value="es"><b>ES</b>Español<i data-icon="check"></i></button>
+    </div>
+    <button id="share" popovertarget="social"><i data-icon="share-2"></i></button>
+    <div id="social" class="dropdown" popover aria-labelledby="share">
+      <button id="copyLink">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>
+        <i data-icon="check"></i><span aria-live="polite"></span>
+      </button>
+      <input id="manualLink" readonly hidden>
+      <a target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 21l1.4-5A9.4 9.4 0 1 1 8 19.7Z"/><path fill="currentColor" d="M8 6.8q1-.5 1.4.4l1 2.3q.2.5-.9 1.6 1.1 2.3 3.6 3.3l1.2-1.4q.3-.3 1 0l2 1q.6.3.2 1.5c-.6 1.7-2.5 2.1-4.5 1.3-3-1.1-6.4-4.5-6.5-7.3Q6.4 8 8 6.8"/></svg>WhatsApp<i data-icon="arrow-up-right"></i></a>
+      <a target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h6.4l5.2 7.1L19.8 2H22l-7.4 8.5L22.7 22h-6.4l-5.7-8L3.7 22H1.4l8.2-9.4Zm3.1 1.6 12 16.8h2.5L7.6 3.6Z"/></svg>X<i data-icon="arrow-up-right"></i></a>
+      <a target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2M5 9h3v10H5zM6.5 4.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 1 0 0-3.4M10 9h3v1.4c2-3 6-1.9 6 2.2V19h-3v-5.4c0-2.7-3-2.5-3 0V19h-3z"/></svg>LinkedIn<i data-icon="arrow-up-right"></i></a>
+      <a target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9V15H8v-3h2.4V9.8c0-3 1.6-4.4 4.2-4.4l2.4.2v2.7h-1.6c-1.2 0-1.8.6-1.8 1.7v2h3.2l-.5 3h-2.7v6.9A10 10 0 0 0 22 12"/></svg>Facebook<i data-icon="arrow-up-right"></i></a>
+    </div>
+  </div>
+</header>
+<div id="layout">
+  <aside>
+    <section id="overview"><h1></h1><p></p></section>
+    <button id="back" hidden><i data-icon="arrow-left"></i><span></span></button>
+    <section id="details">
+      <nav id="crumbs"></nav>
+      <div id="segments" hidden></div>
+      <div id="property"><h2 id="place"></h2><span id="example"></span></div>
+      <div id="prices">
+        <div class="row"><span id="priceLabel"></span><strong id="total"></strong></div>
+        <div class="row"><span id="benchmarkLabel"></span><strong id="benchmark"></strong></div>
+      </div>
+      <div id="metric" class="row"><span id="period"></span><strong id="rate"></strong></div>
+      <div id="salary" class="row"><span></span><b></b></div>
+      <div id="chart"></div>
+      <button id="breakdown" hidden></button>
+    </section>
+    <section id="intro"><h2></h2><p></p><button id="what"><i data-icon="split"></i><span></span></button></section>
+    <section id="settings" hidden>
+      <h2></h2>
+      <div id="policy" role="group"></div>
+      <p id="rule"></p>
+      <a id="source" target="_blank" rel="noopener noreferrer"></a>
+      <button id="learn"></button>
+      <div id="outcome">
+        <h3></h3>
+        <div class="row"><span id="beforeLabel"></span><strong id="original"></strong></div>
+        <div class="row"><span id="afterLabel"></span><strong id="alternative"></strong></div>
+        <div id="priceRange">
+          <h3></h3>
+          <div class="row"><span></span><strong id="priceBefore"></strong></div>
+          <div class="row"><span></span><strong id="priceAfter"></strong></div>
+        </div>
+      </div>
+    </section>
+  </aside>
+  <main>
+    <div id="stage">
+      <div class="view" id="before"><div class="map"></div><div class="pins"></div><div class="caption"></div></div>
+      <div class="view" id="after" hidden><div class="map"></div><div class="pins"></div><div class="caption"></div></div>
+      <div id="tools">
+        <button id="plus"><i data-icon="plus"></i></button>
+        <button id="minus"><i data-icon="minus"></i></button>
+        <button id="tilt">3D</button>
+        <button id="north"><i data-icon="navigation"></i></button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="fallback" hidden></div>
+      <div id="legend">
+        <div class="row"><div id="variation"><span></span> <strong id="base"></strong></div><span></span></div>
+        <div id="bands"></div>
+      </div>
+      <div id="credits"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+        <details><summary>ⓘ</summary><div><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a></div></details>
+      </div>
+    </div>
+    <div id="timeline">
+      <button id="play"><i data-icon="play"></i></button>
+      <div id="ticks"></div>
+      <select id="year"></select>
+    </div>
+  </main>
+</div>
+<dialog id="story" aria-labelledby="articleTitle">
+  <div class="reading"><b id="articleTitle"></b><form method="dialog"><button><i data-icon="x"></i></button></form></div>
+  <article id="article"></article>
+</dialog>
+</body>
+</html>
