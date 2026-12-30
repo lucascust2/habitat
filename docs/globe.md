@@ -28,9 +28,17 @@ Each change is 100 × (ending inflation-adjusted level / starting inflation-adju
 | Brazil | 25 of 56 [FipeZAP](https://www.fipe.org.br/pt-br/indices/fipezap/) city histories, June asking prices adjusted by IPCA | São Paulo joins historic newspaper listings to the modern series. Nominal advertised BRL/m² levels exist only for the modern period. Markers use [municipal coordinates](https://github.com/kelvins/Municipios-Brasileiros). |
 | US | 410 [FHFA](https://www.fhfa.gov/data/hpi/datasets) all-transactions metros and divisions, Q2 adjusted by June CPI-U | Includes refinancing appraisals. Markers use principal city, county or central ZIP Code Tabulation Area points from the [2024 Census Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2024.html). Broader geographic levels are excluded. |
 | São Paulo | 96 districts, 88 with qualifying histories, 630,951 contributing records, January to August 2006–26 | Apartment declarations per built m² in August 2026 reais. |
+| Rio de Janeiro | 162 neighborhoods, 88 with qualifying histories, 270,492 contributing records, January to August 2011–26 | Declared apartment sale values per m² in August 2026 reais. |
+| Belo Horizonte | 476 neighborhoods, 116 with qualifying histories, 203,480 records, January to August 2008–26 | Declared apartment sale values per m². |
+| Recife | 94 neighborhoods, 27 with qualifying histories, 75,914 records, January to August 2015–26 | Municipal appraisal per m², not sale price. |
+| Fortaleza | 121 neighborhoods, 13 with qualifying histories, 48,771 records, January to August 2016–26 | Municipal ITBI tax base per m², not sale price. Apartment proxy. |
+| Chicago | 77 community areas, 67 with qualifying histories, 214,833 records, January to August 2000–26 | One- and two-family sale prices per building ft². |
+| Philadelphia | 18 planning districts, 9 with qualifying histories, 144,684 records, January to August 2000–26 | Single-family deed consideration per livable ft². |
+| Washington, DC | 46 neighborhood clusters, 28 with qualifying histories, 56,777 records, January to August 2000–26 | Qualified one- and two-family sales per gross building ft². |
+| Milwaukee | 190 neighborhoods, 15 with qualifying histories, 17,150 records, January to August 2009–26 | One- and two-unit residential sales per finished ft². |
 | New York City | 197 residential neighborhood areas, 170 with qualifying histories across dwelling types, 166 with a 2026 reading, January to August 2010–26 (Staten Island since 2016) | One- and two-family sale amounts per gross square foot in August 2026 dollars. Condo and co-op prices use separate whole-unit medians. |
 
-Markers are camera anchors. Five county-named divisions use county points. Municipal reference points near a coast can fall in water, so central ZCTAs are used for Boston (02108), Corpus Christi (78401), Panama City (32401), Portland, Maine (04101) and San Francisco (94102). The statistical series still applies to the whole metro or division. Outside São Paulo and New York, zooming in adds geographic detail only.
+Markers are camera anchors. Five county-named divisions use county points. Municipal reference points near a coast can fall in water, so central ZCTAs are used for Boston (02108), Corpus Christi (78401), Panama City (32401), Portland, Maine (04101) and San Francisco (94102). The statistical series still applies to the whole metro or division. São Paulo and New York reach buildings. The other local cities stop at neighborhoods. Elsewhere, zooming in adds geographic detail only.
 
 ### Local prices
 
@@ -45,6 +53,33 @@ The [NYC pipeline](../internal/globe/ny.go) uses [annual Finance sales](https://
 [Area assignment](../internal/globe/areas.go) uses one boundary vintage for all years. Coordinates are snapped to 0.0000001 degrees, shared edges are validated and block points are joined before simplification. Points exactly on boundaries or outside the study are excluded. For display, shared edges are simplified together with a tolerance of 0.000045 degrees. Map clicks and roof colors use these display outlines, including holes and disconnected parts. A block can straddle a border.
 
 Both pipelines publish median adjusted unit prices per area and year, with at least 30 records and at least two qualifying years per area. The interface applies the ten-year rule to each dwelling type separately. These are sample thresholds, not uncertainty estimates. Duplicate transactions, related parties, block changes and shifts in sale mix can remain. No household names, tax codes, street addresses or per-home transactions are exported. The two cities differ in dwelling type, currency and floor area unit and should not be ranked against each other.
+
+### Neighborhood-only cities
+
+[The city registry](../internal/globe/cities.go) drives the [municipal adapters](../internal/globe/transfers.go); the app has a [matching registry](../app/globe/cities.ts) and loads each city's areas when the city is approached or searched. Boundaries are IBGE [2022 Census neighborhoods](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html), joined to the neighborhood name written in each record. All cities keep January to August, prices above R$10,000, 20–400 m² and R$500–100,000 per m², deflate by monthly IPCA and publish medians with at least 30 records. A city is listed only if a neighborhood spans ten years.
+
+| City and source | Value and filters | Limits |
+|---|---|---|
+| [Rio de Janeiro](https://fazenda.prefeitura.rio/itbi-valores-medios-por-m2-de-transacoes-imobiliarias-por-trecho-de-logradouro) | Declared transaction value (`valor_transacoes`, later `vl_declarado`), residential apartments, 100% transferred | Barra Olímpica and Jabour have no 2022 boundary. The publisher states no open license. |
+| [Belo Horizonte](https://dados.pbh.gov.br/dataset/itbi-relatorios) | `Valor Declarado`, residential type AP with one built unit | No transferred-share field; acquired area already reflects the share. |
+| [Recife](https://dados.recife.pe.gov.br/dataset/imposto-sobre-transmissao-de-bens-imoveis-itbi) | `valor_avaliacao` in every year, residential apartments. The declared value added in 2026 is not used | Appraisal, not paid price. 2026 rows carry the appraisal date. No transferred share. |
+| [Fortaleza](https://dados.fortaleza.ce.gov.br/dataset/dados_abertos_itbi_transacoes_imobiliarias) | `VL_BASE_CALCULO`, latest version of each valuation | No dwelling type: residential records with a land share below 1 in buildings of four or more floors stand for apartments. Dated by registration because the transaction date is mostly blank. |
+| [Porto Alegre](https://dadosabertos.poa.br/dataset/itbi) (not listed) | `base_de_calculo`, apartments, 100% transferred | Public files cover 2020–26, short of ten years. Abbreviated neighborhood names are not reconciled. |
+
+As a coarse check, the median change across neighborhoods with both endpoints agrees in sign and rough size with the FipeZAP city index over the same years (June asking prices): Rio 2011–26 −24.0% against −27.7%, Recife 2015–26 −30.4% against −23.1%, Fortaleza 2016–26 −21.6% against −12.7% (13 neighborhoods), Belo Horizonte 2009–26 +53.1% against +34.9%. The measures differ, so this validates neither. There are no building estimates: no footprint or lot join has been validated for these cities.
+
+### US neighborhood cities
+
+[US adapters](../internal/globe/uscities.go) locate each sale by parcel coordinates in official outlines, keep January to August and houses of 500–8,000 ft² sold for at least $10,000 and $40–5,000 per ft² (the New York limits), and deflate by monthly CPI-U. Because the $40 floor is nominal and removes many real sales in cheaper markets, a neighborhood year is **withheld when the floor would drop more than 10%** of its sales (372 cells in Chicago, 238 in Philadelphia, 22 in Milwaukee, 1 in Washington). Gray there means distorted, not absent, and the remaining coverage leans to costlier areas. Outlines that overlap or leave slivers are simplified one at a time, and a point inside two of them is dropped.
+
+| City and source | Filters | Limits |
+|---|---|---|
+| Chicago: Cook County Assessor [sales](https://datacatalog.cookcountyil.gov/d/wvhk-k5uv), [characteristics](https://datacatalog.cookcountyil.gov/d/x54s-btds), [parcels](https://datacatalog.cookcountyil.gov/d/nj4t-kc8j); City [community areas](https://data.cityofchicago.org/d/igwz-8jzy) | Single-parcel sales passing the assessor's price, deed-type and repeat filters; classes 202–210, 234, 278, 295 and two-flat 211 | No explicit arm's-length code. Size from the sale year's roll. Parcels retired before 2026 have no point and are dropped. Multi-building parcels excluded. |
+| Philadelphia: [transfers](https://opendataphilly.org/datasets/real-estate-transfers/) joined to OPA properties; City Planning [districts](https://opendataphilly.org/datasets/planning-districts/) | `DEED` documents for one property, category single family, cash consideration | No validity code, so some related-party transfers remain. Current livable area. Districts are far coarser than neighborhoods. |
+| Washington: [CAMA sales](https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/FeatureServer/57), residential characteristics and owner polygons; [neighborhood clusters](https://opendata.dc.gov/) | `QUALIFIED = Q`, use codes 11, 12, 13, 23, 24, one building; a price repeated across lots on one day is dropped | Current gross building area, which can postdate a renovation. Sales of retired lots are missing. |
+| Milwaukee: [property sales](https://data.milwaukee.gov/dataset/property-sales-data), MPROP parcels and [neighborhoods](https://data.milwaukee.gov/dataset/neighborhoods) | Residential, one or two units, not sold as vacant; files from 2020 are published as arm's-length | The 2009–19 files carry no validity field. Few neighborhoods reach 30 sales a year. |
+
+None has a validated sale-to-footprint model, so there are no building estimates. Against the FHFA metro index over 2016–26 the median neighborhood change is +17.0% against +26.9% in Chicago (39 areas), +31.3% against +31.3% in Philadelphia (7), −3.8% against +9.8% in Washington (20) and +54.6% against +44.9% in Milwaukee (14). Coverage and method differ, so this validates neither.
 
 ### Comparing similar sizes
 
@@ -81,6 +116,10 @@ The sidebar compares a home at the selected year's real price with the same size
 | US | 3% for an eligible one-unit purchase under [HomeReady](https://singlefamily.fanniemae.com/originating-underwriting/mortgage-products/homeready-mortgage) | [Freddie Mac PMMS, 25 November 2026](https://www.freddiemac.com/pmms/docs/PMMS_history.csv), 7.21% annual nominal. Level monthly payments use the annual rate divided by 12. |
 
 These are financing examples. Loan limits, income tests, property type and lender rules can rule out these terms, especially for high-value or two-family homes. Insurance, taxes, fees, indexation, other debts and deposit savings are excluded.
+
+## State colors
+
+States have no price series of their own. Each US and Brazilian state takes the median real change of the mapped cities and metro areas inside it, each measured from its own first year. A state can rest on a single city; hovering it shows the count. States without a city with a qualifying history are gray. Outlines come from Natural Earth 1:50m.
 
 ## Building estimates
 

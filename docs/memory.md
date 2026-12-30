@@ -10,6 +10,8 @@ Investor demand includes buying to rent. Speculation means buying or holding pri
 
 ## Current state
 
+- 30 December 2026: [US neighborhood histories](globe.md#us-neighborhood-cities) added for Chicago, Philadelphia, Washington and Milwaukee with New York's limits, withholding years where the $40 floor cuts more than 10% of sales. Next test: rerun Chicago and Philadelphia with a CPI-indexed floor and see whether signs change; confirm Cook County and Philadelphia reuse terms.
+- 30 December 2026: [neighborhood histories](globe.md#neighborhood-only-cities) added for Rio de Janeiro and Belo Horizonte (declared values), Recife (appraisal) and Fortaleza (tax base). Porto Alegre stays unlisted: its public ITBI files start in 2020. Reopen with a ten-year series. Next test: confirm Rio's reuse terms and compare Recife's 2026 declared values with its appraisals before trusting appraisal trends.
 - The [Habitat observatory](globe.md) shows real price changes, building estimates, a [price breakdown](city-evidence.md) and five [policy scenarios](policies.md).
 - There is no defensible estimate of what a particular home would cost without investor bids. E04 is the research test aimed at it.
 - Building estimates use 17,416 São Paulo and 331,710 NYC candidate points. Only unambiguous footprint matches are colored. Median absolute errors in long-term change are 27.83 and 30.61 percentage points respectively, separate from the two pilot validations.
@@ -74,6 +76,10 @@ Keep dates aligned when quoting gaps: examples with different start and end mont
 
 | Direction | Reason | Reopen if |
 |---|---|---|
+| Detroit under New York's limits (December 2026) | The $40 per ft² floor removes 87% of qualifying sales in 2011 and 18% in 2026; no neighborhood keeps ten undistorted years. | A floor is validated for low-price markets. |
+| DeKalb side of Atlanta (December 2026) | The county sales layer holds one row per parcel (264,105 rows, 264,105 parcels), so only the last sale survives. | A full sale history is published. |
+| Minneapolis (December 2026) | No sales for 2016, 2018–20 or 2026 in the city layers, and validity flags differ between vintages. | A continuous series with one documented validity field appears. |
+| King County (Seattle) (December 2026) | The download requires accepting terms; not fetched. | The owner accepts the terms and supplies the files. |
 | A single speculation score | Mixes unlike measures and implies intent. | See the measures decision above. |
 | A simulated auction of invented investor and family bids | The price effect follows mechanically from the assumed bids. | Observed losing bids are available. |
 | Illustrative roof prices and synthetic city scenes | Readers could mistake them for measurements. | Not planned. |

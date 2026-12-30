@@ -2,6 +2,7 @@ package globe
 
 import (
 	"archive/zip"
+	"bytes"
 	"errors"
 	"io"
 	"iter"
@@ -120,4 +121,15 @@ func zipRows(path string, sep rune, latin1 bool) iter.Seq2[[]string, error] {
 			}
 		}
 	}
+}
+
+func zipFirst(data []byte) (io.ReadCloser, error) {
+	archive, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		return nil, err
+	}
+	if len(archive.File) == 0 {
+		return nil, errors.New("empty archive")
+	}
+	return archive.File[0].Open()
 }

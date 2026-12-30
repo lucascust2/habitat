@@ -24,7 +24,7 @@ const policy=(id:Policy['id'],flag:string,kind:Effect,low:number,high:number,...
 // low and high give the smallest and largest price after the policy.
 // "level" shifts the price itself; "gain" removes a share of the rise above inflation.
 export const scenarios:[Reference,...Policy[]]=[
-  {id:'inflation',flag:'📏'},
+  {id:'inflation',flag:''},
   policy('netherlands','🇳🇱','level',.952,1.014,
     ['RIGO / Kadaster 2026','https://zoek.officielebekendmakingen.nl/blg-1263822.pdf'],['Francke et al. 2025','https://www.eur.nl/media/129413']),
   policy('china','🇨🇳','level',.76,1,

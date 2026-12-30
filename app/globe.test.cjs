@@ -400,3 +400,31 @@ test("illustrative cost splits reconcile to the same price without assigning inv
   }
   assert.equal(costScenario({...r,values:{2025:12,2026:13}},BR,.2),null);
 });
+
+test("neighborhood-only cities publish medians under the same thresholds",()=>{
+  const {cities,cityOf,cityOfLink}=require("./globe/cities.ts");
+  const {publishable,areaRecord}=require("./globe/model.ts");
+  const eligible={rio:88,bh:116,recife:27,fortaleza:13,chicago:67,philadelphia:9,washington:28,milwaukee:15};
+  for(const city of cities.filter(c=>!c.buildings)){
+    const rows=data(city.id);
+    let published=0;
+    for(const row of rows){
+      assert.ok(row.id.startsWith(city.id+"-"));
+      for(const [year,sample] of Object.entries(row.samples)){
+        assert.ok(+year>=city.from&&+year<=2026);
+        assert.ok(sample[1]>=30);
+      }
+      const record=publishable(areaRecord(row));
+      assert.equal(record.country,city.country);
+      assert.equal(cityOf(record),city);
+      assert.equal(cityOfLink(row.id),city);
+      const years=Object.keys(record.values).map(Number);
+      if(years.length){
+        published++;
+        assert.ok(years.at(-1)-years[0]>=10);
+      }
+    }
+    assert.equal(published,eligible[city.id],city.id);
+  }
+  assert.ok(!cities.some(c=>c.market==="br-Porto Alegre"));
+});

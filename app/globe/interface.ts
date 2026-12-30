@@ -8,7 +8,7 @@ export function setup(){
     '#mission':t.nav.mission,'#read':t.nav.problem,'#langCode':lang.toUpperCase(),
     '#overview h1':t.home.question,'#overview p':t.home.explanation,
     '#benchmarkLabel':t.home.inflationOnly,
-    '#salary span':t.home.monthlyIncome,'#intro h2':t.home.whatIf,'#settings h2':t.home.whatIf,
+    '#salary span':t.home.monthlyIncome,'#intro h2':t.home.whatIf,
     '#intro p':t.home.whatIfIntro,
     '#what span':t.home.simulate,
     '#back span':t.home.backToMap,

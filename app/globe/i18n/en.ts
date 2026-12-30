@@ -12,11 +12,12 @@ export const en={
     question:'How much would homes cost without real estate speculation?',
     explanation:'Home prices compared with inflation. Land, credit and investor bids can all widen the gap.',
     whatIf:'What if?',
+    whatIfSince:(year:number)=>`What if these measures had been taken in ${year}?`,
     whatIfIntro:'Try a housing policy and compare the income needed to buy before and after.',
     simulate:'Simulate',
     backToMap:'Back to map',
     learnMore:'Learn more ↗',
-    inflationOnly:'Inflation only',
+    inflationOnly:'Follow inflation',
     monthlyIncome:'Monthly income needed'
   },
   panel:{
@@ -30,6 +31,7 @@ export const en={
     inLineWithInflation:'In line with inflation',
     aboveInflation:'Above inflation',
     belowInflation:'Below inflation',
+    incomeNeeded:(value:string)=>`Income needed: ${value}`,
     incomeIndex:'Income index · start = 100',
     medianSale:'Median sale',
     example:'Example',
@@ -42,6 +44,8 @@ export const en={
     range:(from:string,to:string)=>`${from} to ${to}`
   },
   map:{
+    playLocked:'Playback is off during the comparison. Pick a year on the timeline.',
+    state:(name:string,change:string,cities:number)=>`${name} · ${change} · median of ${cities} ${cities===1?'city':'cities'}`,
     year:'Year',
     location:'Location',
     search:'Find a city or neighborhood',
@@ -73,6 +77,13 @@ export const en={
     metro:'Metro area',
     city:'City'
   },
+  values:{
+    declared:'Declared sale values',
+    appraisal:'Municipal appraisal, not sale price',
+    taxBase:'Municipal tax base, not sale price',
+    apartmentProxy:'Apartments inferred from building records',
+    houses:'House sale prices on public record'
+  },
   homes:{
     condo:'Condos',
     coop:'Co-ops',
@@ -82,31 +93,36 @@ export const en={
   },
   scenarios:{
     inflation:{
-      title:'Inflation only (reference)',
+      title:'Follow inflation',
       summary:'No policy. The first price keeps its purchasing power. The gap includes land, credit, supply and demand.'
     },
     netherlands:{
-      title:'Ban on buying to rent out (Netherlands)',
+      title:'Ban on buying to rent out',
+      country:'Netherlands',
       summary:'Since 2022, cities can stop investors from buying cheaper homes to rent them out. Price effect: from 4.8% lower to 1.4% higher.',
       detail:'Cities could require that a home below a value cap be bought by someone who will live in it. The national evaluation compares covered homes with similar ones through 2025: investor purchases fell from about 14% to 4%, and prices ended 2.8% to 4.8% lower after about a year. A Rotterdam study found no significant price change (+1.3%). First-time buyers gained in both.'
     },
     china:{
-      title:'Limit on homes per family (China)',
+      title:'Limit on homes per family',
+      country:'China',
       summary:'From 2010, many cities capped how many homes a household could buy. Short-run price effect: from 24% lower to none.',
       detail:'Households could buy only a set number of homes, and newcomers needed local tax records. In Beijing, resale prices fell 17% to 24% around the start of the rule. Another study of new homes in several cities found no price change, with about 40% fewer sales at first. Money also moved to unrestricted cities, where prices jumped.'
     },
     singapore:{
-      title:'Purchase taxes and loan limits (Singapore)',
+      title:'Purchase taxes and loan limits',
+      country:'Singapore',
       summary:'Extra stamp duty on second and foreign purchases, resale duties and tighter loans. Prices fell 10% to 15%. The figure excludes public housing.',
       detail:'Singapore combines state land, mass public housing, forced savings, loan limits and extra duty on investors and foreigners. The 10% to 15% figure covers only the recent cooling measures. No causal estimate is available for public housing, so the range probably says little about the effect of the whole model since the 1960s.'
     },
     land:{
-      title:'Keeping land from getting dearer (14 countries)',
+      title:'Keeping land from getting dearer',
+      country:'14 countries',
       summary:'A ceiling, not a tested policy. Land explains 76% to 92% of the real rise from 1950 to 2012. The scenario removes that share.',
       detail:'An accounting result for 14 rich countries, not an enacted law. It assumes the land share of the increase never happened, so it marks the most that land policy could matter. A tested tool does exist: in Denmark, each extra 0.1 point of land tax on property value lowered prices by about 2.3% to 4.3%, a one-time drop paid for with higher taxes.'
     },
     usCredit:{
-      title:'Holding back mortgage credit growth (USA)',
+      title:'Holding back mortgage credit growth',
+      country:'United States',
       summary:'From 1994 to 2005, looser banking rules explain a third to a half of the price rise. The scenario removes that share.',
       detail:'US states let banks open more branches and lend more. The study attributes a third to a half of the 1994–2005 house price rise to that change. Applying it to other years and countries is an extrapolation. Across 55 countries, one tightening of loan-to-value limits slowed yearly real price growth by about 2 points.'
     }
@@ -115,12 +131,16 @@ export const en={
     title:'Homes are for living, not investing.',
     lead:'When investors outbid people who want to live in a home, a family can lose the chance to own it. Habitat studies what that competition costs and which rules could help.',
     readEvidence:'Read the evidence',
+    sceneLiving:'Looking for a home',
+    sceneInvesting:'Looking for a return',
+    sceneCaption:'The higher bid takes the home, and the family stays out. Illustration.',
     colorsTitle:'What the colors mean',
     colors:'Each place starts at its earliest reading. Green means prices kept pace with inflation or fell behind it. Darker reds mark larger increases above inflation. Gray means no data. The chart starts at 100, and a reading of 200 means twice the cost after inflation.',
     benchmark:'The inflation benchmark holds the initial price constant in purchasing power. Land, supply, renovations, credit and demand all affect the gap. The share caused by investors has not been isolated. Simulations apply ranges published for specific policies.',
     eligibility:'A history needs at least ten years between its first and last prices. A newer building can appear with two or more observations since construction, with its construction year shown. Gray roofs have no qualifying match.',
     accuracyTitle:'Prices and accuracy',
     areaMedians:'Areas in São Paulo and New York use median prices per unit of floor area for January to August, with at least 30 transfers. Examples are 60 m² apartments or 2,000 ft² houses in August 2026 money. São Paulo district data starts in 2006, four New York boroughs in 2010 and Staten Island in 2016.',
+    otherCities:'Rio de Janeiro, Belo Horizonte, Recife and Fortaleza stop at neighborhoods, with no building estimates. Rio (from 2011) and Belo Horizonte (from 2008) use declared apartment sale values. Recife (from 2015) uses the municipal appraisal and Fortaleza (from 2016) the municipal tax base, so neither shows what buyers paid. Fortaleza records no dwelling type: residential units with a land share in buildings of four or more floors stand for apartments. Chicago, Philadelphia, Washington (from 2000) and Milwaukee (from 2009) use recorded house sale prices per square foot, with sizes from current or yearly assessment records. They also stop at neighborhoods; Philadelphia uses planning districts and single-family homes only. A year is left blank where the $40 per square foot floor would drop more than one sale in ten.',
     apartments:'New York condos and co-ops use separate median sale prices for whole units, so a change can reflect the size of the units sold. House and apartment sales are never pooled.',
     buildings:'Building numbers are map references. Size is the most common registered apartment size in São Paulo and the gross area of the whole house in New York. Each estimate uses 30 other lots within 2.5 km and within 35% of that size. Land records can misdate construction or match the wrong outline.',
     errors:'Median absolute price errors for 2025–26 were 15.4% in São Paulo and 14.6% in New York. In the original Pinheiros and Park Slope samples they were 16.7% and 15.8%. Errors in changes over time can be much larger.',

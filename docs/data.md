@@ -21,9 +21,18 @@ Availability is separate from redistribution rights. Before hosting any data pub
 | Other commercial indices | Redistribution rights have not been obtained. Review before publishing derived series. |
 | BIS, community mirrors, municipal search data | Review provider terms before publishing. |
 | Belo Horizonte ITBI | CC BY, Prefeitura de Belo Horizonte, Secretaria Municipal de Fazenda. |
+| [Rio de Janeiro ITBI](https://fazenda.prefeitura.rio/itbi-valores-medios-por-m2-de-transacoes-imobiliarias-por-trecho-de-logradouro) | Prefeitura do Rio de Janeiro, Secretaria Municipal de Fazenda. No license stated on the page: confirm reuse terms before publishing. |
+| [Fortaleza ITBI](https://dados.fortaleza.ce.gov.br/dataset/dados_abertos_itbi_transacoes_imobiliarias) | CC BY, Prefeitura de Fortaleza. |
+| IBGE 2022 neighborhood boundaries | IBGE, free use with attribution. |
 | Porto Alegre ITBI | CC Attribution, Prefeitura de Porto Alegre, Secretaria Municipal da Fazenda. |
 | Recife ITBI, BCB IVG-R | ODbL. |
-| DeKalb County and City of Atlanta ArcGIS layers | Terms not reviewed. |
+| DeKalb County and City of Atlanta ArcGIS layers | Parcel layer CC0; sales and join layers state no terms. Not published. |
+| Cook County Assessor sales, characteristics and parcels | No license stated on the datasets; [county terms](https://www.cookcountyil.gov/terms-use) give no warranty. Confirm reuse before hosting publicly. |
+| Chicago community areas | [Data terms of use](https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html): the required disclaimer is in the map credits; users indemnify the City, which may require display to stop. |
+| Philadelphia transfers, properties and planning districts | City of Philadelphia license: rights reserved, no warranty. The [published terms](https://github.com/CityOfPhiladelphia/terms-of-use) for City GIS data require agreement, including indemnification, before download or sharing. The API has no acceptance step. Review and accept, or remove the city, before hosting. |
+| Washington, DC CAMA, owner polygons and neighborhood clusters | CC BY 4.0, District of Columbia. |
+| Milwaukee sales, parcels and neighborhoods | CC BY, City of Milwaukee. |
+| Detroit sales and parcels | City states the data can be re-used and redistributed. Not published. |
 | Inter font, Lucide icons | [Inter license](../app/globe/inter-license.txt), [Lucide license](../app/globe/lucide-license.txt). |
 | Geometry code derived from JTS | [License notice](../internal/geo/LICENSE-JTS.txt). |
 

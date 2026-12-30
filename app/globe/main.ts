@@ -4,62 +4,104 @@ import {setup,headerMenus} from './interface.ts';
 import {showArticle} from './articles.ts';
 import {scenarios} from './scenarios.ts';
 import {Atlas} from './map.ts';
-import pinStudy from './data/pinheiros-study.json';
-import parkStudy from './data/brooklyn-study.json';
 import evidence from './data/evidence.json';
 import {loadProfile} from './profiles.ts';
-import {publishable,housingTypes,homeCost,money,buildingRecords,parseView,bands,tone,key,first,timelineStart,gap,localRecord,nearestRoof,inside,findMarkets,marketName as nameOf,pct,ratio,homeSize,studySites,firstYear,lastYear} from './model.ts';
+import {publishable,housingTypes,homeCost,money,buildingRecords,parseView,bands,tone,key,first,timelineStart,gap,localRecord,nearestRoof,inside,findMarkets,marketName as nameOf,pct,ratio,homeSize,studySites,lastYear} from './model.ts';
 import rawMarkets from './data/markets.json';
-import historyData from './data/history.json';
-import spAreas from './data/sp.json';
-import nyAreas from './data/ny.json';
+import {cities as localCities,cityData,cityOf,cityAt,cityOfLink,type City,type CityData,type CityId} from './cities.ts';
 import {icons} from './icons.ts';
 import {$,need,query} from './dom.ts';
 import type {Page} from './articles.ts';
 import type {Catalog,AtlasEvents,AtlasState} from './map.ts';
-import type {Camera,LngLat,MarketRecord,PlaceRecord,Segment} from './types.ts';
+import type {AreaRecord,Camera,LngLat,MarketRecord,PlaceRecord,Segment,RoofRecord} from './types.ts';
 
 setup();
 const icon=(name:string)=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 document.querySelectorAll<HTMLElement>('[data-icon]').forEach(n=>n.outerHTML=icon(need(n.dataset.icon,'icon name')));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const records=rawMarkets.map(publishable);
-const types=new Map([...spAreas,...nyAreas].map(r=>[r.id,housingTypes(localRecord(r,historyData),evidence.apartments)]));
-const areas=[...types.values()].map(rows=>rows[0]);
+const types=new Map<string,AreaRecord[]>();
+const areas:AreaRecord[]=[];
 const countries=records.filter(r=>r.kind==='country');
 const cities=records.filter(r=>r.kind!=='country');
-const all:MarketRecord[]=[...records,...areas];
+const all:MarketRecord[]=[...records];
 const byId=new Map<string,MarketRecord>(all.map(r=>[r.id,r]));
-for(const rows of types.values())for(const r of rows)byId.set(r.id,r);
-const roofs=[...buildingRecords('pinheiros',pinStudy,byId),...buildingRecords('brooklyn',parkStudy,byId)].map(publishable);
-for(const r of roofs)byId.set(r.id,r);
+const roofs:RoofRecord[]=[];
 const isRoof=()=>chosen.kind==='roof';
 const isLocal=()=>isRoof()||chosen.kind==='area';
 const dimensions=(r:MarketRecord,size:number)=>amount(size)+' '+(r.country==='BR'?'m²':t.homes.squareFeet);
 const sp=need(byId.get('br-São Paulo'),'São Paulo'), ny=need(cities.find(r=>r.name==='New York, NY'),'New York');
-const catalog:Catalog={all,countries,cities,areas,byId,roofs,regions:{BR:sp,US:ny}};
-const pinheiros=need(areas.find(r=>inside(studySites.pinheiros.at,r)),'Pinheiros');
-const parkSlope=need(areas.find(r=>inside(studySites.brooklyn.at,r)),'Park Slope');
+const catalog:Catalog={all,countries,cities,areas,byId,roofs};
 const brazil=need(byId.get('BR'),'BR'),unitedStates=need(byId.get('US'),'US');
-const featured=[brazil,sp,pinheiros,unitedStates,ny,parkSlope];
-const homeSP=nearestRoof(roofs,pinheiros,studySites.pinheiros.at);
-const homeNY=nearestRoof(roofs,parkSlope,studySites.brooklyn.at);
-let chosen:MarketRecord=homeSP,year=lastYear,base=first(homeSP),comparison=false,policy=0;
+const localMarkets=localCities.map(c=>need(byId.get(c.market),c.market));
+let pinheiros:AreaRecord|undefined,parkSlope:AreaRecord|undefined;
+let homeSP:RoofRecord,homeNY:RoofRecord|undefined;
+function addCity(city:City,{areas:rows,history,study}:CityData){
+  const added=rows.map(r=>housingTypes(localRecord(r,history),evidence.apartments));
+  for(const choices of added){
+    types.set(need(choices[0].areaId??choices[0].id,'area'),choices);
+    areas.push(choices[0]);
+    all.push(choices[0]);
+    for(const r of choices)byId.set(r.id,r);
+  }
+  if(study){
+    const built=buildingRecords(study.name,study.study,byId).map(publishable);
+    roofs.push(...built);
+    for(const r of built)byId.set(r.id,r);
+    const {at}=studySites[study.name];
+    const site=need(areas.find(r=>inside(at,r)),study.name);
+    const home=nearestRoof(roofs,site,at);
+    if(city.id==='sp'){pinheiros=site;homeSP=home}
+    else{parkSlope=site;homeNY=home}
+  }
+  for(const view of [left,right]){
+    view?.areasChanged();
+    view?.dates();
+  }
+}
+const opening=new Map<CityId,Promise<void>>();
+const opened=new Set<CityId>();
+function openCity(city:City){
+  let pending=opening.get(city.id);
+  if(!pending){
+    opening.set(city.id,pending=cityData(city).then(data=>{
+      addCity(city,data);
+      opened.add(city.id);
+    }));
+    pending.catch(error=>{
+      opening.delete(city.id);
+      events.error(error);
+    });
+  }
+  return pending;
+}
+const allOpened=()=>opened.size===localCities.length;
+const openAll=()=>Promise.all(localCities.map(openCity));
+let chosen:MarketRecord=brazil,year=lastYear,base=first(brazil),comparison=false,policy=0;
 let left:Atlas|null=null,right:Atlas|null=null,syncing=false,animation=0,playing=false;
 let noticeTimer:ReturnType<typeof setTimeout>|undefined;
-const placeType=(r:MarketRecord)=>r.kind==='country'?t.places.country:
-  r.kind==='area'?(r.country==='BR'?t.places.district:t.places.neighborhood):
-  r.kind==='metro'?t.places.metro:t.places.city;
+function placeType(r:MarketRecord){
+  if(r.kind!=='area')return r.kind==='country'?t.places.country:r.kind==='metro'?t.places.metro:t.places.city;
+  const city=need(cityOf(r),r.id);
+  return (city.id==='sp'?t.places.district:t.places.neighborhood)+' · '+nameOf(need(byId.get(city.market),city.market)).split(', ')[0];
+}
 const camera=(m:Atlas['map']):Camera=>({center:m.getCenter().toArray(),bearing:m.getBearing(),pitch:m.getPitch(),zoom:m.getZoom()});
-const state=(simulation:number|null):AtlasState=>({chosen,base,year,simulation});
+const state=(simulation:number|null):AtlasState=>({chosen,base,year,simulation,comparing:comparison});
 const span=([a,b]:string[])=>a===b?a:t.panel.range(a,b);
 const range=(a:number,b:number)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const options=(years:number[])=>years.map(y=>'<option>'+y+'</option>').join('');
 $('bands').innerHTML=bands.map(([,color,label])=>`<span style="--color:${color}">${label}</span>`).join('');
 for(const [index,{id,flag}] of scenarios.entries()){
   const button=document.createElement('button');
-  button.innerHTML='<i aria-hidden="true">'+flag+'</i><span></span>';
-  query('span',button).textContent=t.scenarios[id].title;
+  const label=button.appendChild(document.createElement('span'));
+  label.textContent=t.scenarios[id].title;
+  if(id!=='inflation'){
+    const country=t.scenarios[id].country,mark=button.appendChild(document.createElement('i'));
+    mark.textContent=flag;
+    mark.dataset.country=country;
+    mark.setAttribute('role','img');
+    mark.setAttribute('aria-label',country);
+  }
   button.onclick=()=>{stop();policy=index;update()};
   $('policy').append(button);
 }
@@ -95,6 +137,7 @@ const events:AtlasEvents={
     other?.paint();
     other?.dates();
     const m=view.map,pos=m.getCenter();
+    openNear(m.getZoom(),[pos.lng,pos.lat]);
     // Resizing and panning also end a move, without bringing the user any closer.
     const zoomedIn=settledZoom<14&&m.getZoom()>=14;
     settledZoom=m.getZoom();
@@ -107,7 +150,12 @@ const events:AtlasEvents={
   choose(record,stay){
     if(stay&&chosen.kind==='roof'&&record===chosen.parent&&left&&left.map.getZoom()>=14)return;
     // From a city overview, a neighborhood click goes down to its buildings.
-    const enter=record.kind==='area'&&left!==null&&left.map.getZoom()<14;
+    const enter=record.kind==='area'&&left!==null&&left.map.getZoom()<(cityOf(record)?.buildings?14:12);
+    if(record.kind==='roof'){
+      select(record,true);
+      orbit(record);
+      return;
+    }
     if(record===chosen)focus(record);
     else{
       select(record,stay||enter);
@@ -119,6 +167,10 @@ const events:AtlasEvents={
   }
 };
 
+function openNear(zoom:number,at:LngLat){
+  const city=zoom>=8?cityAt(at,.4):undefined;
+  if(city)openCity(city);
+}
 function fly(center:LngLat,zoom:number,pitch=0,bearing=0){
   if(!left)return;
   const m=left.map;
@@ -132,6 +184,21 @@ function fly(center:LngLat,zoom:number,pitch=0,bearing=0){
     if(!reduce.matches)for(const view of [left,right])view?.node.animate([{opacity:.15},{opacity:1}],{duration:420});
   }else if(Math.abs(m.getZoom()-zoom)>3)m.flyTo(dest,data);
   else m.easeTo(dest,data);
+}
+// Closes in on a building, turns part of the way around it and stops.
+function orbit(roof:RoofRecord){
+  if(!left)return;
+  const m=left.map,bearing=m.getBearing(),zoom=17.4;
+  const turn=(e:object)=>{
+    if(!('arrival' in e))return;
+    m.off('moveend',turn);
+    // A gesture or another flight that cut this one short keeps the camera.
+    if(chosen===roof&&Math.abs(m.getZoom()-zoom)<.05&&!reduce.matches)
+      m.easeTo({bearing:bearing+45,duration:9000,easing:t=>1-(1-t)**2},{arrival:true});
+  };
+  // Listen only after the flight starts: starting it ends any turn in progress.
+  fly(roof.at,zoom,shortPane()?roofPitch:58,bearing);
+  m.on('moveend',turn);
 }
 // A steep angle can put the entire roof above a short split-screen pane.
 const shortPane=()=>left!==null&&left.node.clientHeight<180;
@@ -156,14 +223,15 @@ function target(r:MarketRecord,node:HTMLElement):[center:LngLat,zoom:number,pitc
     return [br?[-54,-15]:[-97,38],Math.max(1.8,Math.min(4,Math.log2(fit*360/512)))];
   }
   if(r.kind==='roof')return [r.at,16.5,shortPane()?roofPitch:51,-12];
-  if(r.kind==='area')return [r.at,15,50];
+  if(r.kind==='area')return cityOf(r)?.buildings?[r.at,15,50]:[r.at,13.4,0];
   return [r.at,10.7,14];
 }
 function focus(r:MarketRecord){if(left)fly(...target(r,left.node))}
 function breadcrumbs(){
   const links:MarketRecord[]=[];
   if(chosen.kind!=='country')links.push(chosen.country==='BR'?brazil:unitedStates);
-  if(isLocal())links.push(chosen.country==='BR'?sp:ny);
+  const local=isLocal()?cityOf(chosen):undefined;
+  if(local)links.push(need(byId.get(local.market),local.market));
   if(chosen.kind==='roof')links.push(chosen.parent);
   $('crumbs').replaceChildren();
   for(const r of links){
@@ -178,6 +246,8 @@ function select(record:MarketRecord,stay=false){
   stop();
   $('notice').hidden=true;
   chosen=record;
+  const city=cityOf(record);
+  if(city)openCity(city);
   if(comparison&&!first(record))compare(false);
   base=timelineStart(record);
   const latest=+(Object.keys(record.values).at(-1)??0);
@@ -211,7 +281,8 @@ function numbers(){
   const end=Math.round(year);
   const rate=gap(chosen,base,year);
   const cost=homeCost(chosen,base,year);
-  const regional=chosen===catalog.regions[chosen.country]&&year<firstYear[chosen.country];
+  const local=cityOf(chosen);
+  const regional=local?.market===chosen.id&&year<local.from;
   query('span',$('variation')).textContent=regional?t.panel.marketIndexSince:t.panel.realChangeSince;
   const cash=(n:number)=>money(chosen,n);
   $('breakdown').hidden=!cost;
@@ -227,7 +298,8 @@ function numbers(){
   if(comparison){
     const index=ratio(chosen,base,year);
     const sides=([0,1] as const).map(side=>({index:ratio(chosen,base,year,policy,side),cost:homeCost(chosen,base,year,policy,side)}));
-    $('outcome').hidden=!index;
+    // The price tags carry these figures; the panel only stands in for a missing map.
+    $('outcome').hidden=!index||left!==null;
     query('h3',$('outcome')).textContent=cost?t.home.monthlyIncome:t.panel.incomeIndex;
     $('original').textContent=cost?cash(cost.salary):index?one(100*index):'';
     $('alternative').textContent=span(sides.map(s=>s.cost?cash(s.cost.salary):s.index?one(100*s.index):''));
@@ -266,6 +338,9 @@ function update(){
     isRoof()?dimensions(chosen,size)+construction:chosen.kind==='area'||chosen.kind==='city'?
     t.panel.example+' · '+dimensions(chosen,size):t.panel.indexOnly;
   $('total').title=isRoof()?t.panel.basedOnNearbySales:'';
+  const valued=chosen.kind==='area'?cityOf(chosen):undefined;
+  $('valueType').hidden=!valued||valued.buildings;
+  $('valueType').textContent=!valued||valued.buildings?'':t.values[valued.value]+(valued.apartmentProxy?' · '+t.values.apartmentProxy:'');
   $('variation').hidden=!available;
   $('base').textContent=available?String(base):'';
   $('chart').hidden=!available;
@@ -275,6 +350,9 @@ function update(){
   $('ticks').innerHTML=ticks.map((y,i)=>i%skip===0&&lastYear-y>=skip*.7||y===lastYear?
     `<button style="left:${100*i/Math.max(1,lastYear-base)}%">${y}</button>`:'').join('');
   $('chart').innerHTML=available?lineChart([chosen],base,lastYear,true):'';
+  query('h2',$('settings')).textContent=t.home.whatIfSince(base);
+  $('play').setAttribute('aria-disabled',String(comparison));
+  $('play').title=comparison?t.map.playLocked:'';
   const scenario=scenarios[policy],source=$('source',HTMLAnchorElement);
   $('rule').textContent=available?t.scenarios[scenario.id].summary:t.panel.noData;
   const citation=scenario.references?.[0];
@@ -372,11 +450,15 @@ function closeSearch(){
 }
 function search(){
   const q=$('search',HTMLInputElement).value.trim();
+  const featured=[brazil,sp,pinheiros,...localMarkets.filter(r=>r!==sp&&r.country==='BR'),unitedStates,ny,parkSlope,...localMarkets.filter(r=>r!==ny&&r.country==='US')].filter(r=>r!==undefined);
   const list=q?findMarkets(all,q):chosen.kind==='country'?
     cities.filter(r=>r.country===chosen.id).sort((a,b)=>a.name.localeCompare(b.name)):featured;
   $('results').replaceChildren();
   $('results').scrollTop=0;
   if(!places)loadPlaces();
+  if(!allOpened())openAll().then(()=>{
+    if(!$('results').hidden&&document.activeElement===$('search'))search();
+  }).catch(events.error);
   if(q.length>1&&places){
     const name=key(q);
     const extra=places.filter(r=>r.search.startsWith(name)).slice(0,24);
@@ -402,7 +484,7 @@ function search(){
     b.onclick=()=>{
       $('search',HTMLInputElement).value='';
       year=lastYear;
-      select(r===pinheiros?homeSP:r===parkSlope?homeNY:r);
+      select(r===pinheiros?homeSP:r===parkSlope&&homeNY?homeNY:r);
     };
     $('results').append(b);
   }
@@ -414,7 +496,14 @@ $('search').onfocus=$('search').oninput=search;
 $('searchBox').onkeydown=e=>{
   const buttons=[...$('results').querySelectorAll('button')];
   const i=buttons.findIndex(button=>button===document.activeElement);
-  if(e.key==='Enter'&&i<0){e.preventDefault();buttons[0]?.click()}
+  if(e.key==='Enter'&&i<0){
+    e.preventDefault();
+    if(allOpened())buttons[0]?.click();
+    else openAll().then(()=>{
+      search();
+      $('results').querySelector('button')?.click();
+    }).catch(events.error);
+  }
   if(['ArrowDown','ArrowUp'].includes(e.key)){
     e.preventDefault();
     const next=e.key==='ArrowDown'?i+1:i<0?buttons.length-1:i-1;
@@ -443,7 +532,7 @@ $('tilt').onclick=()=>{
 $('north').onclick=()=>left?.map.resetNorth();
 $('plus').onclick=()=>left?.map.zoomIn();
 $('minus').onclick=()=>left?.map.zoomOut();
-$('play').onclick=()=>{if(playing){stop();update()}else animate(lastYear,true)};
+$('play').onclick=()=>{if(comparison)return;if(playing){stop();update()}else animate(lastYear,true)};
 $('ticks').onclick=e=>{if(e.target instanceof HTMLButtonElement)animate(Number(e.target.textContent))};
 $('year').onchange=()=>animate(Number($('year',HTMLSelectElement).value));
 $('what').onclick=()=>compare(true);
@@ -484,8 +573,12 @@ headerMenus(language=>{
   return url;
 });
 async function start(){
-  if(new URLSearchParams(location.hash.slice(1)).get('market')?.startsWith('place-'))await loadPlaces();
   const id=new URLSearchParams(location.hash.slice(1)).get('market');
+  if(id?.startsWith('place-'))await loadPlaces();
+  const linked=id?cityOfLink(id):undefined;
+  await Promise.all([localCities[0],...linked?[linked]:[]].map(openCity));
+  chosen=homeSP;
+  base=first(homeSP);
   if(id?.startsWith('roof-')&&!byId.has(id)){
     const roof=await loadProfile(id,byId).catch((error:unknown)=>{events.error(error);return null});
     if(roof)byId.set(id,roof);
@@ -501,6 +594,7 @@ async function start(){
     left=new Atlas($('before'),catalog,events,shared?.camera||{center:homeSP.at,zoom:16.5,pitch:51,bearing:-12});
     fitRoofOnResize(left);
     events.move(left);
+    openNear(left.map.getZoom(),left.map.getCenter().toArray());
   }catch(error){
     console.warn(error);
     $('fallback').hidden=false;

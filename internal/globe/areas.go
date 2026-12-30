@@ -18,12 +18,24 @@ type Area struct {
 }
 
 type Areas struct {
-	areas  []Area
-	index  *geo.Index
-	Groups map[string]map[int][]Sale
+	areas []Area
+	// overlapping marks official outlines that do not share exact edges.
+	overlapping bool
+	index       *geo.Index
+	Groups      map[string]map[int][]Sale
 }
 
 func NewAreas(rows []Area, expected int) (*Areas, error) {
+	areas, err := NewLooseAreas(rows, expected)
+	if err == nil && areas.overlapping {
+		err = errors.New("overlaps or inconsistent edges between areas")
+	}
+	return areas, err
+}
+
+// NewLooseAreas accepts outlines that overlap or leave slivers. A point in two
+// of them is left out.
+func NewLooseAreas(rows []Area, expected int) (*Areas, error) {
 	rows = slices.Clone(rows)
 	slices.SortFunc(rows, func(a, b Area) int { return cmp.Compare(a.ID, b.ID) })
 	ids := map[string]bool{}
@@ -37,10 +49,8 @@ func NewAreas(rows []Area, expected int) (*Areas, error) {
 	if len(ids) != expected || len(rows) != expected {
 		return nil, errors.New("review changes to the boundary inventory")
 	}
-	if err := geo.ValidateCoverage(shapes); err != nil {
-		return nil, err
-	}
-	return &Areas{areas: rows, index: geo.NewIndex(shapes), Groups: map[string]map[int][]Sale{}}, nil
+	return &Areas{areas: rows, overlapping: geo.ValidateCoverage(shapes) != nil, index: geo.NewIndex(shapes),
+		Groups: map[string]map[int][]Sale{}}, nil
 }
 
 func (a *Areas) Locate(lon, lat float64) string {
@@ -63,9 +73,16 @@ func (a *Areas) Write(path string, low, high float64) error {
 	for i, area := range a.areas {
 		shapes[i] = area.Shape
 	}
-	drawing := geo.CoverageSimplify(shapes, 0.000045)
-	if err := geo.ValidateCoverage(drawing); err != nil {
-		return fmt.Errorf("review simplified geometry: %w", err)
+	var drawing []geo.Multi
+	if a.overlapping {
+		for _, shape := range shapes {
+			drawing = append(drawing, geo.CoverageSimplify([]geo.Multi{shape}, 0.000045)[0])
+		}
+	} else {
+		drawing = geo.CoverageSimplify(shapes, 0.000045)
+		if err := geo.ValidateCoverage(drawing); err != nil {
+			return fmt.Errorf("review simplified geometry: %w", err)
+		}
 	}
 	var result []any
 	comparable, records := 0, 0

@@ -72,7 +72,35 @@ func (b Builder) world(directory string) ([]*jsonfmt.Dict, error) {
 				"values", series[code]))
 		}
 	}
+	if err := b.states(directory); err != nil {
+		return nil, err
+	}
 	return output, b.save("land.json", jsonfmt.NewDict("type", "FeatureCollection", "features", land), jsonfmt.Compact)
+}
+
+func (b Builder) states(directory string) error {
+	wanted := func(f Feature) bool { c := f.Text("iso_a2"); return c == "US" || c == "BR" }
+	features, err := ReadFeatures(filepath.Join(directory, "provinces.json"), wanted)
+	if err != nil {
+		return err
+	}
+	shapes := make([]geo.Multi, len(features))
+	for i, f := range features {
+		shapes[i] = f.Shape
+	}
+	var states []any
+	for i, shape := range geo.CoverageSimplify(shapes, 0.025) {
+		simple := shape.SetPrecision(0.001)
+		if len(simple) == 0 {
+			continue
+		}
+		kind, coordinates := simple.GeoJSON()
+		f := features[i]
+		states = append(states, jsonfmt.NewDict("type", "Feature",
+			"properties", jsonfmt.NewDict("id", f.Properties.Get("iso_3166_2"), "name", f.Properties.Get("name"), "country", f.Properties.Get("iso_a2")),
+			"geometry", jsonfmt.NewDict("type", kind, "coordinates", coordinates)))
+	}
+	return b.save("states.json", jsonfmt.NewDict("type", "FeatureCollection", "features", states), jsonfmt.Compact)
 }
 
 var (

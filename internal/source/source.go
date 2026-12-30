@@ -23,8 +23,8 @@ import (
 )
 
 var (
-	socrata = regexp.MustCompile(`^ny(?:20\d{2}|-blocks)\.csv$`)
-	bls     = regexp.MustCompile(`^c(19|20)\d{2}\.json$`)
+	unordered = regexp.MustCompile(`^(?:ny(?:20\d{2}|-blocks)|(?:chi|phl|dc|det|mke|mpls|atl)-[a-z0-9-]+)\.csv$`)
+	bls       = regexp.MustCompile(`^c(19|20)\d{2}\.json$`)
 )
 
 func SHA256(path string) (string, error) {
@@ -45,8 +45,8 @@ func Digest(path string) (string, error) {
 	name := filepath.Base(path)
 	var data []byte
 	switch {
-	case socrata.MatchString(name):
-		// Socrata can reorder the same records. Preserve duplicates and quoted newlines.
+	case unordered.MatchString(name):
+		// Live APIs can reorder the same records. Preserve duplicates and quoted newlines.
 		f, err := os.Open(path)
 		if err != nil {
 			return "", err
@@ -137,6 +137,9 @@ var client = &http.Client{
 		if r.URL.Scheme != "https" || len(via) > 20 {
 			return errors.New("refusing redirect to " + r.URL.Scheme)
 		}
+		// Presigned storage links sign the host without the default port.
+		r.URL.Host = strings.TrimSuffix(r.URL.Host, ":443")
+		r.Host = ""
 		return nil
 	},
 }
@@ -145,6 +148,13 @@ func Fetch(url, path, byteRange string) error {
 	if !strings.HasPrefix(url, "https://") {
 		return errors.New("only HTTPS sources are allowed: " + url)
 	}
+	if strings.Contains(url, "Server/") && strings.Contains(url, "/query?") && !strings.Contains(url, "f=geojson") {
+		return arcgisCSV(url, path)
+	}
+	return retrieve(url, path, byteRange)
+}
+
+func retrieve(url, path, byteRange string) error {
 	var err error
 	for attempt := range 3 {
 		if attempt > 0 {

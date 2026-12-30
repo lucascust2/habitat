@@ -10,6 +10,38 @@ declare module '*/data/ny.json' {
   const rows:import('./types.ts').AreaSource[];
   export default rows;
 }
+declare module '*/data/rio.json' {
+  const rows:import('./types.ts').AreaSource[];
+  export default rows;
+}
+declare module '*/data/bh.json' {
+  const rows:import('./types.ts').AreaSource[];
+  export default rows;
+}
+declare module '*/data/recife.json' {
+  const rows:import('./types.ts').AreaSource[];
+  export default rows;
+}
+declare module '*/data/fortaleza.json' {
+  const rows:import('./types.ts').AreaSource[];
+  export default rows;
+}
+declare module '*/data/chicago.json' {
+  const rows:import('./types.ts').AreaSource[];
+  export default rows;
+}
+declare module '*/data/philadelphia.json' {
+  const rows:import('./types.ts').AreaSource[];
+  export default rows;
+}
+declare module '*/data/washington.json' {
+  const rows:import('./types.ts').AreaSource[];
+  export default rows;
+}
+declare module '*/data/milwaukee.json' {
+  const rows:import('./types.ts').AreaSource[];
+  export default rows;
+}
 declare module '*/data/history.json' {
   const samples:Record<string,import('./types.ts').AreaSamples>;
   export default samples;
@@ -41,6 +73,10 @@ declare module '*/data/places.json' {
 declare module '*/data/tiles.json' {
   const manifest:Record<string,number>;
   export default manifest;
+}
+declare module '*/data/states.json' {
+  const states:import('geojson').FeatureCollection<import('geojson').Polygon|import('geojson').MultiPolygon,{id:string;name:string;country:string}>;
+  export default states;
 }
 declare module '*/data/land.json' {
   const land:import('geojson').FeatureCollection;

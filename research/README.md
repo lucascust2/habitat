@@ -77,4 +77,8 @@ In Pinheiros, heights are estimated at 3 m per recorded floor and matches betwee
 
 ## Atlanta (not published)
 
-`go run ./cmd/research atlanta <dir>` summarizes one- and two-family DeKalb County sales inside Atlanta into `app/globe/data/atl.json`, using `research/housing.sqlite` for price indices. The file is not committed or loaded by the app, because Fulton County, which holds most of the city, publishes no open sales data with date and living area.
+`go run ./cmd/research atlanta <dir>` summarizes one- and two-family DeKalb County sales inside Atlanta into `app/globe/data/atl.json`, using `research/housing.sqlite` for price indices. The file is not committed or loaded by the app, because Fulton County, which holds most of the city, publishes no open sales data with date and living area. The DeKalb sales layer also keeps one row per parcel, so earlier sales are lost.
+
+## Neighborhood histories
+
+`go run ./cmd/research neighborhoods <private inputs>` rebuilds `rio.json`, `bh.json`, `recife.json`, `fortaleza.json`, `chicago.json`, `philadelphia.json`, `washington.json` and `milwaukee.json`, and reports Porto Alegre without publishing it. The inputs and checksums are the `rio*`, `bh*`, `recife*`, `poa*`, `fortaleza.csv`, `bairros_*`, `chi-*`, `phl-*`, `dc-*` and `mke-*` lines of `globe_sources.txt`. ArcGIS layer queries are paged into one CSV on download. Raw files contain street addresses, names and, in places, registry numbers: keep them outside the repository.

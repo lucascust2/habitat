@@ -39,6 +39,7 @@ try{
     const search=async query=>{
       await page.fill('#search',query);
       await page.keyboard.press('Enter');
+      await page.locator('#results').waitFor({state:'hidden'});
     };
     await click('language');
     await page.waitForSelector('#languages:popover-open');
@@ -109,7 +110,6 @@ try{
     }
     await click('mission');
     assert.match(await text('article'),/Homes are for living/);
-    await page.locator('#article summary').last().click();
     assert.match(await text('article'),/10\.85%/);
     assert.match(await text('article'),/7\.21%/);
     await page.click('[data-page=problem]');
@@ -123,12 +123,13 @@ try{
     await page.waitForSelector('#before .tag.selected');
     await page.waitForSelector('#after .tag.selected');
     assert.equal(await page.locator('#policy button').count(),6);
-    assert.equal(await text('original'),'R$27,273');
-    assert.equal(await text('alternative'),'R$10,758');
+    const income=pane=>page.locator(pane+' .tag.selected small').innerText();
+    assert.match(await income('#before'),/27,273/);
+    assert.match(await income('#after'),/10,758/);
     for(const id of [1,2,3,4,5]){
       await page.locator('#policy button').nth(id).click();
       assert.equal(await page.locator('#policy button').nth(id).getAttribute('aria-pressed'),'true');
-      assert.equal((await text('original'))===(await text('alternative')),false);
+      assert.notEqual(await income('#after'),await income('#before'));
     }
     await click('learn');
     assert(await page.isVisible('#policy-5'));
@@ -188,7 +189,24 @@ try{
       assert(await page.isDisabled('#what'));
       assert(await page.isHidden('#breakdown'));
       assert.equal(await text('rate'),'No data');
+      await search('Leblon');
+      assert.equal(await text('valueType'),'Declared sale values');
+      assert.match(await text('crumbs'),/Rio de Janeiro/);
+      await click('breakdown');
+      assert.doesNotMatch(await text('article'),/Vacant homes/);
+      await page.keyboard.press('Escape');
+      await search('Boa Viagem');
+      assert.match(await text('valueType'),/appraisal/);
+      await search('Aldeota');
+      assert.match(await text('valueType'),/tax base/);
+      for(const [name,city] of [['Rogers Park','Chicago'],['Central Northeast','Philadelphia'],['Capitol Hill, Lincoln Park','Washington'],['Bay View','Milwaukee']]){
+        await search(name);
+        assert.match(await text('crumbs'),new RegExp(city));
+        assert.match(await text('valueType'),/House sale prices/);
+        assert.match(await text('rate'),/%/);
+      }
       await search('Park Slope');
+      assert(await page.isHidden('#valueType'));
     }
     if(width===390){
       await click('language');
@@ -263,7 +281,7 @@ try{
   await page.keyboard.press('Enter');
   await page.click('#what');
   await page.waitForSelector('#after .tag.selected');
-  assert.notEqual(await page.innerText('#original'),await page.innerText('#alternative'));
+  assert.notEqual(await page.innerText('#before .tag.selected small'),await page.innerText('#after .tag.selected small'));
   assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
   await page.close();
   console.log('Portuguese and unavailable street tiles passed');

@@ -2,6 +2,7 @@ import {amount,one} from './locale.ts';
 import {t} from './i18n/index.ts';
 import {need} from './dom.ts';
 import {scenarios,bounds} from './scenarios.ts';
+import {cityOf} from './cities.ts';
 import type {Apartments,ApartmentSample,AreaRecord,AreaSample,AreaSamples,AreaSource,Bbox,BrazilEvidence,Country,HomeCost,
   LngLat,Loan,MarketRecord,Polygon,ProfileRow,Ring,RoofRecord,Segment,SharedView,Study,YearValues} from './types.ts';
 
@@ -42,7 +43,7 @@ export function first(r:Series){
   return start;
 }
 // Empty neighborhoods still need a timeline for exploring nearby places.
-export const timelineStart=(r:MarketRecord)=>first(r)||firstYear[r.country];
+export const timelineStart=(r:MarketRecord)=>first(r)||(cityOf(r)?.from??firstYear[r.country]);
 export function valueAt(record:Series,year:number) {
   const a=record.values[Math.floor(year)], b=record.values[Math.ceil(year)];
   if (!a || !b) return null;
@@ -87,7 +88,7 @@ const firstColumn=(rows:Record<string,readonly [number,...unknown[]]|AreaSample|
   Object.fromEntries(Object.entries(rows).map(([y,[v]])=>[y,v]));
 export function areaRecord<T extends AreaSource>(area:T):T&AreaRecord {
   const values=firstColumn(area.samples);
-  return {...area,kind:'area',country:area.id.startsWith('ny-')?'US':'BR',values};
+  return {...area,kind:'area',country:cityOf({id:area.id,kind:'area'})?.country??'BR',values};
 }
 
 export function unitPrice(record:{country:Country;segment?:Segment},value:number){
@@ -128,7 +129,7 @@ export function findMarkets(records:MarketRecord[],query:string){
   const score=(r:MarketRecord)=>{
     const name=key(marketName(r));
     const alias=r.id==='US'?'usa us estados unidos united states america eua':r.id==='BR'?'brasil brazil br':'';
-    const location=r.kind==='area'?(r.country==='BR'?'sao paulo sp':'nyc new york ny'):'';
+    const location=r.kind==='area'?cityOf(r)?.search??'':'';
     const state=r.kind==='metro'?states[r.name.slice(-2)]:'';
     const text=[name,key(('area' in r&&r.area)||''),key(r.id),location,alias,state].join(' ');
     if(!terms.every(word=>text.includes(word)))return -1;

@@ -2,6 +2,7 @@ import {amount,one,percent} from './locale.ts';
 import {t} from './i18n/index.ts';
 import {costScenario,money,marketName,priceParts,pct,unitPrice} from './model.ts';
 import {need} from './dom.ts';
+import {cityOf} from './cities.ts';
 import type {Count,EvidenceFile,MarketRecord} from './types.ts';
 
 export interface BreakdownContext {
@@ -72,7 +73,8 @@ function activity(data:CityEvidence,id:string,name:string){
 export function breakdown({chosen:r,base,year,evidence,sp}:BreakdownContext){
   const text=t.breakdown;
   const parts=need(priceParts(r,base,year),r.id);
-  const city=r.kind==='roof'||r.kind==='area'||r===sp;
+  const local=cityOf(r);
+  const city=local?.buildings&&(r.kind==='roof'||r.kind==='area'||r===sp);
   const cash=(n:number)=>money(r,n);
   const signed=(n:number)=>(n>0?'+':n<0?'−':'')+cash(Math.abs(n));
   const {price,benchmark,change,area,other}=parts;
@@ -90,6 +92,7 @@ export function breakdown({chosen:r,base,year,evidence,sp}:BreakdownContext){
     <p class="note">${text.localNote}</p>`}
     ${entry(text.investorShare,text.unknown)}
     <p>${text.inflationNote}</p>
+    ${r.kind==='area'&&local&&!local.buildings?`<p class="note">${t.values[local.value]}${local.apartmentProxy?' · '+t.values.apartmentProxy:''}</p>`:''}
     ${error?`<p class="note">${text.errorNote(one(error))}</p>`:''}
     ${city?marketContext(r,evidence[r.country]):''}
     <button data-page="policy-1">${text.policiesLink} ↗</button>`;

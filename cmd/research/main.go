@@ -55,13 +55,14 @@ func stage(run func(globe.Builder, string) error) command {
 }
 
 var commands = map[string]command{
-	"markets":    stage(globe.Builder.Markets),
-	"places":     stage(globe.Builder.Places),
-	"new-york":   stage(globe.Builder.NewYork),
-	"sao-paulo":  stage(globe.Builder.SaoPaulo),
-	"atlanta":    stage(globe.Builder.Atlanta),
-	"footprints": stage(globe.Builder.Extract),
-	"roofs":      {"", func(root string, _ []string) error { return globe.New(root).Roofs() }},
+	"markets":       stage(globe.Builder.Markets),
+	"places":        stage(globe.Builder.Places),
+	"new-york":      stage(globe.Builder.NewYork),
+	"sao-paulo":     stage(globe.Builder.SaoPaulo),
+	"atlanta":       stage(globe.Builder.Atlanta),
+	"footprints":    stage(globe.Builder.Extract),
+	"neighborhoods": stage(globe.Builder.Neighborhoods),
+	"roofs":         {"", func(root string, _ []string) error { return globe.New(root).Roofs() }},
 	"refresh": {"[-inputs dir] [-check]", func(root string, args []string) error {
 		flags := flag.NewFlagSet("refresh", flag.ExitOnError)
 		inputs := flags.String("inputs", "", "existing source directory outside Git")

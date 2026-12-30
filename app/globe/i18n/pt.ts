@@ -14,11 +14,12 @@ export const pt:Messages={
     question:'Quanto custaria uma moradia sem especulação imobiliária?',
     explanation:'Preços de imóveis comparados com a inflação. Terreno, crédito e ofertas de investidores podem ampliar a diferença.',
     whatIf:'E se?',
+    whatIfSince:(year:number)=>`E se tivéssemos tomado essas medidas em ${year}?`,
     whatIfIntro:'Simule uma política habitacional e compare a renda necessária para comprar antes e depois.',
     simulate:'Simular',
     backToMap:'Voltar ao mapa',
     learnMore:'Saiba mais ↗',
-    inflationOnly:'Só inflação',
+    inflationOnly:'Seguir o valor da inflação',
     monthlyIncome:'Renda mensal necessária'
   },
   panel:{
@@ -32,6 +33,7 @@ export const pt:Messages={
     inLineWithInflation:'Igual à inflação',
     aboveInflation:'Acima da inflação',
     belowInflation:'Abaixo da inflação',
+    incomeNeeded:(value:string)=>`Renda necessária: ${value}`,
     incomeIndex:'Índice de renda · início = 100',
     medianSale:'Mediana de venda',
     example:'Exemplo',
@@ -44,6 +46,8 @@ export const pt:Messages={
     range:(from,to)=>`${from} a ${to}`
   },
   map:{
+    playLocked:'A reprodução fica desativada na comparação. Escolha um ano na linha do tempo.',
+    state:(name:string,change:string,cities:number)=>`${name} · ${change} · mediana de ${cities} ${cities===1?'cidade':'cidades'}`,
     year:'Ano',
     location:'Localização',
     search:'Buscar cidade ou bairro',
@@ -75,6 +79,13 @@ export const pt:Messages={
     metro:'Região metropolitana',
     city:'Cidade'
   },
+  values:{
+    declared:'Valores de venda declarados',
+    appraisal:'Avaliação municipal, não é preço de venda',
+    taxBase:'Base de cálculo do imposto, não é preço de venda',
+    houses:'Preços de venda de casas em registro público',
+    apartmentProxy:'Apartamentos inferidos pelo cadastro do prédio'
+  },
   homes:{
     condo:'Condomínios',
     coop:'Cooperativas',
@@ -84,31 +95,36 @@ export const pt:Messages={
   },
   scenarios:{
     inflation:{
-      title:'Só inflação (referência)',
+      title:'Seguir o valor da inflação',
       summary:'Nenhuma política. O preço inicial apenas mantém o poder de compra. A diferença inclui terreno, crédito, oferta e demanda.'
     },
     netherlands:{
-      title:'Proibir comprar para alugar (Holanda)',
+      title:'Proibir comprar para alugar',
+      country:'Holanda',
       summary:'Desde 2022, cidades podem impedir que investidores comprem imóveis mais baratos para alugar. Efeito no preço: de 4,8% menor a 1,4% maior.',
       detail:'As cidades puderam exigir que um imóvel abaixo de certo valor seja comprado por quem vai morar nele. A avaliação nacional compara imóveis abrangidos com outros semelhantes até 2025: as compras de investidores caíram de cerca de 14% para 4%, e os preços ficaram 2,8% a 4,8% menores depois de cerca de um ano. Um estudo em Roterdã não encontrou mudança significativa no preço (+1,3%). Nos dois casos, mais famílias compraram o primeiro imóvel.'
     },
     china:{
-      title:'Limite de compras por família (China)',
+      title:'Limite de compras por família',
+      country:'China',
       summary:'A partir de 2010, várias cidades limitaram quantos imóveis cada família podia comprar. Efeito de curto prazo: de 24% menor a nenhum.',
       detail:'Cada família podia comprar apenas um número limitado de imóveis, e os recém-chegados precisavam comprovar o pagamento de impostos locais. Em Pequim, o preço de revenda caiu de 17% a 24% no início da regra. Outro estudo, com imóveis novos em várias cidades, não encontrou mudança de preço, com cerca de 40% menos vendas no começo. Parte do dinheiro migrou para cidades sem limite, onde os preços dispararam.'
     },
     singapore:{
-      title:'Impostos na compra e limite de crédito (Singapura)',
+      title:'Impostos na compra e limite de crédito',
+      country:'Singapura',
       summary:'Imposto extra sobre o segundo imóvel e compras por estrangeiros, taxa sobre revenda e crédito mais restrito. Preços 10% a 15% menores. O número não inclui a moradia pública.',
       detail:'Singapura combina terra estatal, moradia pública em massa, poupança compulsória, limites de crédito e imposto extra para investidores e estrangeiros. Os 10% a 15% medem apenas as medidas recentes de contenção. Não há estimativa causal para a moradia pública, portanto a faixa provavelmente diz pouco sobre o efeito do modelo completo desde os anos 1960.'
     },
     land:{
-      title:'Impedir que o terreno encareça (14 países)',
+      title:'Impedir que o terreno encareça',
+      country:'14 países',
       summary:'Um teto teórico, não uma política testada. O terreno explica 76% a 92% da alta real de 1950 a 2012. O cenário retira essa parcela.',
       detail:'Resultado contábil para 14 países ricos, não uma lei aprovada. Supõe que a parte da alta atribuída ao terreno não tivesse ocorrido e, por isso, indica o peso máximo que a política fundiária poderia ter. Há um instrumento testado: na Dinamarca, cada 0,1 ponto a mais de imposto territorial sobre o valor do imóvel reduziu o preço em cerca de 2,3% a 4,3%, uma queda única, paga com mais imposto.'
     },
     usCredit:{
-      title:'Frear a expansão do crédito imobiliário (EUA)',
+      title:'Frear a expansão do crédito imobiliário',
+      country:'Estados Unidos',
       summary:'De 1994 a 2005, a flexibilização das regras bancárias explica de um terço à metade da alta. O cenário retira essa parcela.',
       detail:'Estados americanos permitiram que os bancos abrissem mais agências e emprestassem mais. O estudo atribui a essa mudança de um terço à metade da alta de 1994 a 2005. Aplicar o resultado a outros anos e países é uma extrapolação. Em 55 países, um aperto no limite financiável desacelerou a alta real anual em cerca de 2 pontos.'
     }
@@ -117,12 +133,16 @@ export const pt:Messages={
     title:'Moradia é pra viver, não pra investir.',
     lead:'Quando investidores superam a oferta de quem quer morar no imóvel, uma família pode perder a chance de ter a casa própria. O Habitat estuda quanto essa disputa custa e quais regras podem ajudar.',
     readEvidence:'Ver as evidências',
+    sceneLiving:'Quem quer morar',
+    sceneInvesting:'Quem quer lucrar',
+    sceneCaption:'A oferta maior leva o imóvel, e a família fica de fora. Ilustração.',
     colorsTitle:'O que as cores mostram',
     colors:'Cada lugar parte do primeiro registro disponível. Verde indica que o preço acompanhou a inflação ou ficou abaixo dela. Vermelhos mais escuros indicam altas maiores acima da inflação. Cinza indica falta de dados. O gráfico começa em 100, e 200 significa que o custo real dobrou.',
     benchmark:'A referência de inflação mantém o poder de compra do preço inicial. Terreno, oferta, reformas, crédito e demanda influenciam a diferença. A parcela causada por investidores ainda não foi isolada. As simulações aplicam faixas publicadas para políticas específicas.',
     eligibility:'Um histórico exige pelo menos dez anos entre o primeiro e o último preço. Um prédio mais novo pode aparecer com duas ou mais observações desde a construção, com o ano da obra indicado. Prédios em cinza não têm correspondência com dados suficientes.',
     accuracyTitle:'Preços e precisão',
     areaMedians:'As áreas de São Paulo e Nova York usam a mediana do preço por unidade de área de janeiro a agosto, com pelo menos 30 transações. Os exemplos são apartamentos de 60 m² ou casas de 2.000 pés², em valores de agosto de 2026. Os dados dos distritos paulistanos começam em 2006; os de quatro distritos de Nova York, em 2010; os de Staten Island, em 2016.',
+    otherCities:'Rio de Janeiro, Belo Horizonte, Recife e Fortaleza param no bairro, sem estimativas por prédio. Rio (desde 2011) e Belo Horizonte (desde 2008) usam o valor de venda declarado de apartamentos. Recife (desde 2015) usa a avaliação municipal e Fortaleza (desde 2016) a base de cálculo do imposto, portanto nenhuma das duas mostra quanto se pagou. Fortaleza não informa o tipo de imóvel: unidades residenciais com fração de terreno em prédios de quatro ou mais andares contam como apartamentos. Chicago, Filadélfia, Washington (desde 2000) e Milwaukee (desde 2009) usam preços registrados de venda de casas por pé quadrado, com áreas dos cadastros fiscais atuais ou anuais. Também param no bairro; na Filadélfia são distritos de planejamento e apenas casas unifamiliares. Um ano fica sem valor quando o piso de US$ 40 por pé quadrado descartaria mais de uma venda em dez.',
     apartments:'Condomínios e cooperativas de Nova York usam medianas separadas do preço de venda da unidade inteira, portanto uma variação pode refletir o tamanho das unidades vendidas. Vendas de casas e de apartamentos nunca são misturadas.',
     buildings:'Os números dos prédios são referências do mapa. A área é a mais comum entre os apartamentos cadastrados em São Paulo e a área bruta da casa inteira em Nova York. Cada estimativa usa 30 outros lotes a até 2,5 km e com diferença de área de até 35%. O cadastro pode errar o ano da obra ou o contorno correspondente.',
     errors:'Os erros absolutos medianos de preço em 2025–26 foram de 15,4% em São Paulo e 14,6% em Nova York. Nas amostras originais de Pinheiros e Park Slope, foram de 16,7% e 15,8%. O erro na variação ao longo do tempo pode ser muito maior.',

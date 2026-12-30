@@ -46,6 +46,7 @@ func (b Builder) rebuild(inputs string, check bool) error {
 		func() error { return stage.Places(inputs) },
 		func() error { return stage.NewYork(inputs) },
 		func() error { return stage.SaoPaulo(inputs) },
+		func() error { return stage.Neighborhoods(inputs) },
 		stage.Roofs,
 	} {
 		if err := step(); err != nil {
