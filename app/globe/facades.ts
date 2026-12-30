@@ -179,9 +179,9 @@ void main(){
     float reveal=1.-smoothstep(.025,.025+width.y*.5,abs(p.y-.95));
     float reflection=smoothstep(.18,.84,p.y);
     color=mix(ink,vec3(.44,.66,.78),reflection*(.15+noise*.58));
-    if(noise>.936)color=mix(vec3(.94,.57,.24),vec3(1.,.88,.6),reflection);
+    if(noise>.972)color=mix(vec3(.64,.47,.31),vec3(.76,.69,.55),reflection);
     float detail=1.-smoothstep(.32,.85,max(width.x,width.y));
-    alpha*=detail*mix(.09+.20*reveal,noise>.936 ? .79 : .69,glass*(1.-.7*mullion));
+    alpha*=detail*mix(.09+.20*reveal,noise>.972 ? .52 : .69,glass*(1.-.7*mullion));
   }else if(pass==2){
     float rim=1.-smoothstep(.42,.74,uv.y);
     color=mix(ink,vec3(.91,.97,1.),rim);

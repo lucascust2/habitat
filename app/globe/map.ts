@@ -21,6 +21,11 @@ const tiles='https://tiles.openfreemap.org/planet';
 // A building rises during the year before it was built.
 const growth=(built:ExpressionSpecification):ExpressionSpecification=>
   ['max',0,['min',1,['-',['+',1,['coalesce',['feature-state','now'],lastYear]],built]]];
+// A tilted camera pushes the whole globe below the middle of its pane.
+const maxPitchAt=(zoom:number)=>Math.max(0,Math.min(65,(zoom-4)*22));
+// Disputed and sea boundaries stay out.
+const adminLine=(level:number):ExpressionSpecification=>
+  ['all',['==',['get','admin_level'],level],['!=',['get','maritime'],1],['!=',['get','disputed'],1]];
 const extrusion:FillExtrusionLayerSpecification['paint']={
   'fill-extrusion-color':tint,
   'fill-extrusion-vertical-gradient':true,
@@ -38,17 +43,26 @@ function style(markets:IndexRecord[],areas:AreaRecord[]):StyleSpecification{
       land:{type:'geojson',data:land,promoteId:'id',maxzoom:6},
       markers:{type:'geojson',data:collection(markets.map(r=>feature(r.id,{type:'Point',coordinates:r.at},{start:first(r)||9999}))),promoteId:'id'},
       areas:{type:'geojson',data:collection(areas.map(r=>feature(r.id,{type:'MultiPolygon',coordinates:r.polygons}))),promoteId:'id',maxzoom:13},
-      street:{type:'vector',url:tiles,promoteId:{building:'area'},minzoom:6}
+      street:{type:'vector',url:tiles,promoteId:{building:'area'}}
     },
     layers:[
-      {id:'ocean',type:'background',paint:{'background-color':'#0e263d'}},
+      // Far out, the background is the land of countries without data.
+      {id:'ground',type:'background',paint:{'background-color':['interpolate',['linear'],['zoom'],5,'#27384f',8,'#0e263d']}},
       {id:'countries',type:'fill',source:'land',paint:{
         'fill-color':tint,'fill-opacity':ramp(2,.77,4,.65,6,.35,9,.04)}},
       {id:'borders',type:'line',source:'land',maxzoom:9,paint:{'line-color':'#081625','line-width':.9}},
       {id:'selected',type:'line',source:'land',maxzoom:8,paint:{
         'line-color':'#edfffc','line-width':1.7,'line-opacity':['case',['boolean',['feature-state','chosen'],false],1,0]}},
       {id:'parks',type:'fill',source:'street','source-layer':'landcover',minzoom:7,paint:{'fill-color':'#173b3e','fill-opacity':.75}},
-      {id:'water',type:'fill',source:'street','source-layer':'water',minzoom:6,paint:{'fill-color':'#0a1c32'}},
+      {id:'water',type:'fill',source:'street','source-layer':'water',paint:{'fill-color':'#0a1c32'}},
+      {id:'states',type:'line',source:'street','source-layer':'boundary',minzoom:2,maxzoom:11,filter:adminLine(4),
+        paint:{'line-color':'#8fa6bd','line-width':ramp(2,.4,5,.8,9,1.2),'line-opacity':.55}},
+      {id:'nations',type:'line',source:'street','source-layer':'boundary',maxzoom:11,filter:adminLine(2),
+        paint:{'line-color':'#b4c6d8','line-width':ramp(1,.6,5,1.3,9,1.8),'line-opacity':.7}},
+      {id:'region-names',type:'symbol',source:'street','source-layer':'place',minzoom:2.5,maxzoom:6,
+        filter:['match',['get','class'],['country','state'],true,false],
+        layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':11,'text-padding':12},
+        paint:{'text-color':'#c3d0de','text-halo-color':'#102239','text-halo-width':1.2}},
       {id:'roads',type:'line',source:'street','source-layer':'transportation',minzoom:8,paint:{
         'line-width':ramp(8,.4,13,1.4,17,8,20,28),'line-color':'#536578','line-opacity':.63}},
       {id:'area-fill',type:'fill',source:'areas',minzoom:8,maxzoom:14,paint:{'fill-color':tint,'fill-opacity':ramp(8,0,10,.87,13,.66,15,.25,17,.09)}},
@@ -98,7 +112,7 @@ export interface AtlasEvents {
   syncing():boolean;
   error(error:unknown):void;
   move(view:Atlas):void;
-  end(view:Atlas):void;
+  end(view:Atlas,arrival:boolean):void;
   choose(record:MarketRecord,stay?:boolean):void;
   blank(zoom:number):void;
 }
@@ -139,6 +153,7 @@ export class Atlas {
     this.map=new maplibregl.Map({
       container:query<HTMLElement>('.map',node),style:style(catalog.cities,catalog.areas),
       ...initial,maxZoom:18.5,minZoom:.1,maxPitch:65,
+      transformCameraUpdate:({zoom,pitch})=>({pitch:Math.min(pitch,maxPitchAt(zoom))}),
       transformRequest:tileRequest,attributionControl:false,renderWorldCopies:false,
       canvasContextAttributes:{antialias:true},fadeDuration:200,refreshExpiredTiles:true
     });
@@ -182,12 +197,12 @@ export class Atlas {
       this.labels();
       events.move(this);
     });
-    m.on('moveend',()=>{
+    m.on('moveend',e=>{
       this.dirty=true;
       if(events.syncing())return;
       this.paint();
       this.dates();
-      events.end(this);
+      events.end(this,'arrival' in e);
     });
     m.on('mousemove',e=>{
       if(!this.ready||m.isMoving())return;
@@ -199,7 +214,9 @@ export class Atlas {
         m.getCanvas().title=match?marketName(match):'';
       }
     });
-    m.on('mouseout',()=>this.hover(null));
+    const leave=()=>{this.hover(null);m.getCanvas().title=''};
+    m.on('mouseout',leave);
+    m.on('movestart',leave);
     m.on('click',e=>{
       const z=m.getZoom();
       const point=e.lngLat.toArray();

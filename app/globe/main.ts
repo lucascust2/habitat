@@ -71,6 +71,7 @@ function notify(message:string,delay=4500){
   noticeTimer=setTimeout(()=>$('notice').hidden=true,delay);
 }
 let errorShown=false;
+let settledZoom=0;
 const events:AtlasEvents={
   syncing:()=>syncing,
   error(error){
@@ -88,22 +89,30 @@ const events:AtlasEvents={
       try{other.map.jumpTo(camera(view.map))}finally{syncing=false}
     }
   },
-  end(view){
+  end(view,arrival){
     if(syncing)return;
     const other=view===left?right:left;
     other?.paint();
     other?.dates();
     const m=view.map,pos=m.getCenter();
+    // Resizing and panning also end a move, without bringing the user any closer.
+    const zoomedIn=settledZoom<14&&m.getZoom()>=14;
+    settledZoom=m.getZoom();
     if(chosen.kind==='roof'&&m.getZoom()<14)select(chosen.parent,true);
-    else if(m.getZoom()>=14&&(chosen===pinheiros||chosen===parkSlope)){
+    else if(!arrival&&zoomedIn&&(chosen===pinheiros||chosen===parkSlope)){
       const roof=nearestRoof(roofs,chosen,[pos.lng,pos.lat]);
       if(roof&&m.getBounds().contains(roof.at))select(roof,true);
     }
   },
   choose(record,stay){
     if(stay&&chosen.kind==='roof'&&record===chosen.parent&&left&&left.map.getZoom()>=14)return;
+    // From a city overview, a neighborhood click goes down to its buildings.
+    const enter=record.kind==='area'&&left!==null&&left.map.getZoom()<14;
     if(record===chosen)focus(record);
-    else select(record,stay);
+    else{
+      select(record,stay||enter);
+      if(enter)focus(record);
+    }
   },
   blank(zoom){
     notify(zoom>=14?t.map.noEstimate:t.panel.noData);
@@ -116,11 +125,13 @@ function fly(center:LngLat,zoom:number,pitch=0,bearing=0){
   m.stop();
   const far=Math.abs(m.getCenter().lat-center[1])>18||Math.abs(m.getCenter().lng-center[0])>20;
   const dest={center,zoom,pitch,bearing,duration:reduce.matches?0:Math.min(1550,520+115*Math.abs(zoom-m.getZoom()))};
+  // Flights started by the app keep the selection they were started for.
+  const data={arrival:true};
   if(far){
-    m.jumpTo(dest);
+    m.jumpTo(dest,data);
     if(!reduce.matches)for(const view of [left,right])view?.node.animate([{opacity:.15},{opacity:1}],{duration:420});
-  }else if(Math.abs(m.getZoom()-zoom)>3)m.flyTo(dest);
-  else m.easeTo(dest);
+  }else if(Math.abs(m.getZoom()-zoom)>3)m.flyTo(dest,data);
+  else m.easeTo(dest,data);
 }
 // A steep angle can put the entire roof above a short split-screen pane.
 const shortPane=()=>left!==null&&left.node.clientHeight<180;
@@ -145,7 +156,7 @@ function target(r:MarketRecord,node:HTMLElement):[center:LngLat,zoom:number,pitc
     return [br?[-54,-15]:[-97,38],Math.max(1.8,Math.min(4,Math.log2(fit*360/512)))];
   }
   if(r.kind==='roof')return [r.at,16.5,shortPane()?roofPitch:51,-12];
-  if(r.kind==='area')return [r.at,12.8,15];
+  if(r.kind==='area')return [r.at,15,50];
   return [r.at,10.7,14];
 }
 function focus(r:MarketRecord){if(left)fly(...target(r,left.node))}
