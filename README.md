@@ -4,6 +4,8 @@
 
 An independent research project on housing in Brazil and the United States. It starts from the gap between home prices and inflation. Attributing any part of that gap to investors requires separate causal evidence, and the project has not produced such an estimate.
 
+[Watch the 90-second demo](demo/habitat-90s.mp4).
+
 ## Habitat, the housing observatory
 
 [Habitat](docs/globe.md) is a browser application that opens in Pinheiros, São Paulo, and reads in English, Brazilian Portuguese or Spanish. It shows:
