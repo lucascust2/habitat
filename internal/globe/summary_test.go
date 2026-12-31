@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
 )
 
 func repeat(n int, price, size float64) []Sale {

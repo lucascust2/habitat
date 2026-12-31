@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lucascust2/real-estate-speculation/internal/source"
+	"github.com/lucascust2/habitat/internal/source"
 )
 
 func Verify(root, directory, manifest string) error {

@@ -4,9 +4,19 @@ Updated December 2026.
 
 ## Goal
 
-**Homes are for living, not investing.** Identify and remove the extra price caused by investor and speculative demand in Brazil and the United States. Measure the inflation gap first, then test causal explanations. Broad affordability and being able to live near work are outcomes. Evaluate investor activity against access to ownership, rent, displacement and supply. The goal is a value judgment and is kept distinct from claims about market causes. Protect households and avoid turning weak signals into accusations.
+**Why do homes cost so much more than inflation explains, and which rules could close the gap?** Brazil and the United States. Measure the inflation gap first, then test causal explanations. "Homes are for living, not investing" is the value behind the project, not a finding about causes. Broad affordability and being able to live near work are outcomes. Evaluate investor activity against access to ownership, rent, displacement and supply. The goal is a value judgment and is kept distinct from claims about market causes. Protect households and avoid turning weak signals into accusations.
 
 Investor demand includes buying to rent. Speculation means buying or holding primarily for expected price gains. They can overlap. A rental, an empty building or a quick resale alone does not show the buyer's motive.
+
+## Causes under study
+
+| Cause | What the reviewed evidence supports |
+|---|---|
+| Land and location | About [80% of the post-war real price rise in 14 advanced economies](https://www.aeaweb.org/articles?id=10.1257/aer.20150501). Not a local estimate. |
+| Credit and interest rates | Move prices and payment capacity. See [policy scenarios](policies.md) and [affordability](research.md#can-renters-afford-to-buy). |
+| Supply and zoning | Relevant; not measured by this project. |
+| Construction costs | Rose in the reviewed local series; see [land and location](research.md#land-and-location). |
+| Investor and speculative demand | Present; price effect unmeasured. Investment purchases include renting out, so they overstate speculation. |
 
 ## Current state
 
@@ -31,6 +41,7 @@ Keep dates aligned when quoting gaps: examples with different start and end mont
 
 | Question | Working answer and confidence | Observation that could change it |
 |---|---|---|
+| Q0. Why do prices outrun inflation, and what would close the gap? | Several causes overlap; no local split between them exists. | A local decomposition, or intervention studies for more than one cause. |
 | Q1. Do rapid resales crowd out residents? | [Repeat transfers](research.md#repeat-transfers-e01) rose in Porto Alegre in January to September 2026, concentrated at 181–365 days. Brooklyn edged down. High confidence in the arithmetic, low in intent or displacement. | Match deeds, corrections and permits, then compare first-time access in similar areas. |
 | Q2. Can a household buy? | [Financing examples](research.md#can-renters-afford-to-buy) separate deposit, earnings and rate effects. A budget illustrates consequences only. | Track first-time access for similar households, deposit in months of pay and all-in costs near work. |
 | Q3. Could existing stock help? | [Evidence](research.md#existing-homes) supports targeted investigation. São Paulo compliance data and NYC survey reasons do not identify affordable occupancy. | Cohort counts of additional households still housed after 12 months. |
@@ -62,6 +73,7 @@ Keep dates aligned when quoting gaps: examples with different start and end mont
 
 | Decision | Reason | Revisit when |
 |---|---|---|
+| The goal is the whole gap against inflation; investor and speculative demand is one cause (December 2026). | Starting from that demand assumed its answer, and the evidence does not show it is the largest cause. | A credible decomposition shows one cause dominates. |
 | Inflation is the first benchmark, read alongside income, rents and construction costs. Every comparison carries dates and a plain reading. | It answers a purchasing-power question without implying a cause. | A credible intervention study adds a separate causal estimate. |
 | Focus on Brazil and the United States. | Comparable coverage. | Comparable data for another market is available and wanted. |
 | Areas are IBGE districts and NYC residential NTAs, with gray for missing data. | Square grid cells changed the sign of results with their boundaries. | Official finer boundaries have enough transactions. |
@@ -80,6 +92,7 @@ Keep dates aligned when quoting gaps: examples with different start and end mont
 | DeKalb side of Atlanta (December 2026) | The county sales layer holds one row per parcel (264,105 rows, 264,105 parcels), so only the last sale survives. | A full sale history is published. |
 | Minneapolis (December 2026) | No sales for 2016, 2018–20 or 2026 in the city layers, and validity flags differ between vintages. | A continuous series with one documented validity field appears. |
 | King County (Seattle) (December 2026) | The download requires accepting terms; not fetched. | The owner accepts the terms and supplies the files. |
+| Framing the project around investor demand alone | It presumes the main cause and reads investment purchases as speculation. | See the goal decision above. |
 | A single speculation score | Mixes unlike measures and implies intent. | See the measures decision above. |
 | A simulated auction of invented investor and family bids | The price effect follows mechanically from the assumed bids. | Observed losing bids are available. |
 | Illustrative roof prices and synthetic city scenes | Readers could mistake them for measurements. | Not planned. |

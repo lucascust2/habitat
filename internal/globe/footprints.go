@@ -15,9 +15,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lucascust2/real-estate-speculation/internal/geo"
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
-	"github.com/lucascust2/real-estate-speculation/internal/stats"
+	"github.com/lucascust2/habitat/internal/geo"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/stats"
 )
 
 // extraction collects the buildings of one sample inside a square around its centre.

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
 )
 
 func write(t *testing.T, path, text string) {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lucascust2/real-estate-speculation/internal/store"
+	"github.com/lucascust2/habitat/internal/store"
 )
 
 func testDB(t *testing.T) *sql.Tx {

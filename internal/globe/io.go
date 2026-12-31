@@ -10,10 +10,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lucascust2/real-estate-speculation/internal/geo"
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
-	"github.com/lucascust2/real-estate-speculation/internal/source"
-	"github.com/lucascust2/real-estate-speculation/internal/tabular"
+	"github.com/lucascust2/habitat/internal/geo"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/source"
+	"github.com/lucascust2/habitat/internal/tabular"
 )
 
 type Builder struct {

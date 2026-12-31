@@ -13,10 +13,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lucascust2/real-estate-speculation/internal/geo"
-	"github.com/lucascust2/real-estate-speculation/internal/stats"
-	"github.com/lucascust2/real-estate-speculation/internal/store"
-	"github.com/lucascust2/real-estate-speculation/internal/tabular"
+	"github.com/lucascust2/habitat/internal/geo"
+	"github.com/lucascust2/habitat/internal/stats"
+	"github.com/lucascust2/habitat/internal/store"
+	"github.com/lucascust2/habitat/internal/tabular"
 )
 
 var months = strings.Fields("JAN FEV MAR ABR MAI JUN JUL AGO")

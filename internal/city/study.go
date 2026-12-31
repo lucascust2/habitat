@@ -14,13 +14,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/lucascust2/real-estate-speculation/internal/geo"
-	"github.com/lucascust2/real-estate-speculation/internal/globe"
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
-	"github.com/lucascust2/real-estate-speculation/internal/source"
-	"github.com/lucascust2/real-estate-speculation/internal/stats"
-	"github.com/lucascust2/real-estate-speculation/internal/store"
-	"github.com/lucascust2/real-estate-speculation/internal/tabular"
+	"github.com/lucascust2/habitat/internal/geo"
+	"github.com/lucascust2/habitat/internal/globe"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/source"
+	"github.com/lucascust2/habitat/internal/stats"
+	"github.com/lucascust2/habitat/internal/store"
+	"github.com/lucascust2/habitat/internal/tabular"
 )
 
 const minimum = globe.MinRecords

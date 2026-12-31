@@ -13,8 +13,8 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/lucascust2/real-estate-speculation/internal/stats"
-	"github.com/lucascust2/real-estate-speculation/internal/tabular"
+	"github.com/lucascust2/habitat/internal/stats"
+	"github.com/lucascust2/habitat/internal/tabular"
 )
 
 var capitals = map[string]string{"31": "Belo Horizonte", "35": "São Paulo"}

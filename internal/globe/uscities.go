@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lucascust2/real-estate-speculation/internal/stats"
-	"github.com/lucascust2/real-estate-speculation/internal/tabular"
+	"github.com/lucascust2/habitat/internal/stats"
+	"github.com/lucascust2/habitat/internal/tabular"
 )
 
 const usFirstYear = 2000

@@ -10,8 +10,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/lucascust2/real-estate-speculation/internal/geo"
-	"github.com/lucascust2/real-estate-speculation/internal/store"
+	"github.com/lucascust2/habitat/internal/geo"
+	"github.com/lucascust2/habitat/internal/store"
 )
 
 const EligibleYears = 10

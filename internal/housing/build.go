@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lucascust2/real-estate-speculation/internal/source"
-	"github.com/lucascust2/real-estate-speculation/internal/store"
+	"github.com/lucascust2/habitat/internal/source"
+	"github.com/lucascust2/habitat/internal/store"
 )
 
 const snapshot = "2026-12-28"

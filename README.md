@@ -1,8 +1,8 @@
 # Homes for Living
 
-**How much do investor and speculative bids add to the price of a home, and how can that extra cost be removed?**
+**Why do homes cost so much more than inflation explains, and which rules could close the gap?**
 
-An independent research project on housing in Brazil and the United States. It starts from the gap between home prices and inflation. Attributing any part of that gap to investors requires separate causal evidence, and the project has not produced such an estimate.
+An independent research project on housing in Brazil and the United States. It starts from the gap between home prices and inflation. Land, credit, supply, construction costs and investor demand can all take part. Attributing any share to one of them requires separate causal evidence, and the project has not produced such an estimate.
 
 [Watch the 90-second demo](demo/habitat-90s.mp4).
 

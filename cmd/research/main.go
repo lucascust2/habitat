@@ -10,11 +10,11 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/lucascust2/real-estate-speculation/internal/city"
-	"github.com/lucascust2/real-estate-speculation/internal/globe"
-	"github.com/lucascust2/real-estate-speculation/internal/housing"
-	"github.com/lucascust2/real-estate-speculation/internal/source"
-	"github.com/lucascust2/real-estate-speculation/internal/transfers"
+	"github.com/lucascust2/habitat/internal/city"
+	"github.com/lucascust2/habitat/internal/globe"
+	"github.com/lucascust2/habitat/internal/housing"
+	"github.com/lucascust2/habitat/internal/source"
+	"github.com/lucascust2/habitat/internal/transfers"
 )
 
 type command struct {

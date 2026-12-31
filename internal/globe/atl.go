@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
-	"github.com/lucascust2/real-estate-speculation/internal/store"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/store"
 )
 
 const (

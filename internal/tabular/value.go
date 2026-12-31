@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
-	"github.com/lucascust2/real-estate-speculation/internal/stats"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/stats"
 )
 
 func Text(v any) string {

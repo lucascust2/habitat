@@ -1,6 +1,6 @@
 # Contributor and agent guide
 
-Read [docs/memory.md](docs/memory.md) first. The goal is to identify and remove extra housing costs caused by investor and speculative demand. Price gaps relative to inflation are a starting point. Affordability and location are outcomes.
+Read [docs/memory.md](docs/memory.md) first. The goal is to find why homes cost more than inflation explains, how much each cause adds, and which rules would lower it. Investor and speculative demand is one cause to measure, with no presumption that it is the largest. Affordability and location are outcomes.
 
 ## Orientation
 

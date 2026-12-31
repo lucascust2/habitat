@@ -16,9 +16,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
-	"github.com/lucascust2/real-estate-speculation/internal/stats"
-	"github.com/lucascust2/real-estate-speculation/internal/store"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/stats"
+	"github.com/lucascust2/habitat/internal/store"
 )
 
 func blsAugust(directory, name string) (map[int]float64, error) {

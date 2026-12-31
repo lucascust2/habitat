@@ -11,9 +11,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/lucascust2/real-estate-speculation/internal/globe"
-	"github.com/lucascust2/real-estate-speculation/internal/jsonfmt"
-	"github.com/lucascust2/real-estate-speculation/internal/source"
+	"github.com/lucascust2/habitat/internal/globe"
+	"github.com/lucascust2/habitat/internal/jsonfmt"
+	"github.com/lucascust2/habitat/internal/source"
 )
 
 const spStudy = "https://raw.githubusercontent.com/gtvsantos/mapa-imoveis-sp/7d606908aa1dc449659ee9f23244bf9835f3d34c/"

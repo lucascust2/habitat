@@ -8,7 +8,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/lucascust2/real-estate-speculation/internal/stats"
+	"github.com/lucascust2/habitat/internal/stats"
 )
 
 type table map[string]map[int]float64

@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lucascust2/real-estate-speculation/internal/store"
+	"github.com/lucascust2/habitat/internal/store"
 )
 
 func TestGrowthRemovesInflationAcrossCurrencies(t *testing.T) {

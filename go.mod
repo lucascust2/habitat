@@ -1,4 +1,4 @@
-module github.com/lucascust2/real-estate-speculation
+module github.com/lucascust2/habitat
 
 go 1.27
 
